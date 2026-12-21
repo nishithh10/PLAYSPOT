@@ -6,476 +6,9 @@
   <title>PlaySpot — Campus & Local Sports Venues</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f5f7f6;
-      --surface: #ffffff;
-      --surface-muted: #edf2ef;
-      --ink: #111b15;
-      --muted: #5a6a61;
-      --border: #dce4df;
-      --primary: #147a44;
-      --primary-hover: #0f5f35;
-      --primary-soft: #e6f5ed;
-      --danger: #c62828;
-      --danger-soft: #fdecec;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 2px 10px rgba(17, 27, 21, 0.06);
-      --shadow-md: 0 12px 30px rgba(17, 27, 21, 0.14);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-link {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-    }
-    .nav-link:hover {
-      background: var(--surface-muted);
-      color: var(--ink);
-    }
-    .account-btn {
-      text-decoration: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      max-width: 220px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .account-btn:hover { background: var(--primary-hover); }
-
-    /* Hero with Turf 4K background */
-    .hero {
-      position: relative;
-      background:
-        linear-gradient(120deg, rgba(8, 28, 17, 0.82) 0%, rgba(14, 52, 31, 0.68) 60%, rgba(10, 35, 21, 0.76) 100%),
-        url("./images/turf.jpg") center / cover no-repeat;
-      color: #fff;
-      padding: 48px 20px 64px;
-    }
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .hero-kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(4px);
-      margin-bottom: 12px;
-    }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-    .hero p {
-      margin: 0;
-      max-width: 560px;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1rem;
-    }
-
-    /* Main Layout */
-    .container {
-      max-width: 1180px;
-      margin: -34px auto 0;
-      padding: 0 20px 64px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Search & Slot Bar */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      gap: 14px;
-    }
-    .toolbar-grid {
-      display: grid;
-      grid-template-columns: 1.6fr repeat(3, minmax(120px, 1fr)) auto;
-      gap: 10px;
-      align-items: end;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .field label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    input, select {
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      width: 100%;
-    }
-    input:focus, select:focus {
-      outline: 2px solid rgba(20, 122, 68, 0.22);
-      border-color: var(--primary);
-    }
-    .reset-btn {
-      font-family: inherit;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      height: 40px;
-    }
-    .reset-btn:hover { background: #e2ebe5; }
-
-    /* Sport Filter Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      font-family: inherit;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-hover);
-    }
-
-    /* Section Head */
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 28px 0 14px;
-      gap: 12px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .count-text {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    /* Venue Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .venue-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .venue-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-    .venue-media {
-      position: relative;
-      height: 185px;
-      overflow: hidden;
-      background: #1a2d22;
-    }
-    .venue-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .venue-card:hover .venue-media img { transform: scale(1.04); }
-    .media-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px;
-    }
-    .media-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .pill-light {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--primary-hover);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-    .sport-pill {
-      align-self: flex-start;
-      background: rgba(17, 27, 21, 0.72);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-    .venue-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .venue-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .venue-loc {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .venue-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .price-label {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .price-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .book-btn {
-      font-family: inherit;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .book-btn:hover:not(:disabled) { background: var(--primary-hover); }
-    .book-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* Bookings Section */
-    .bookings-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .booking-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .booking-card h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .booking-meta {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .booking-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-    .status-badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: capitalize;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .status-badge.confirmed { background: var(--primary-soft); color: var(--primary-hover); }
-    .status-badge.cancelled { background: var(--danger-soft); color: var(--danger); }
-    .cancel-btn {
-      font-family: inherit;
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid #f2b8b5;
-      border-radius: var(--radius-sm);
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cancel-btn:hover { background: var(--danger-soft); }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      padding: 32px;
-      text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
-    }
-
-    /* Toast Notification */
-    .toast-wrap {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      max-width: 420px;
-    }
-    #message:empty { display: none; }
-    #message {
-      margin: 0;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: #111b15;
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-    }
-
-    @media (max-width: 960px) {
-      .toolbar-grid { grid-template-columns: 1fr 1fr; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bookings-list { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .toolbar-grid { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding: 36px 16px 52px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="playspot.css" />
 </head>
 <body>
   <header class="topbar">
@@ -488,13 +21,13 @@
         <a class="nav-link" href="#venues-section">Venues</a>
         <a class="nav-link" href="#bookings-section">My Bookings</a>
         <a class="account-btn" href="login.html" id="account">Login / Register</a>
+        <button type="button" id="theme-toggle">Theme</button>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <span class="hero-kicker">Bengaluru · Campus & Community</span>
       <h1>Find your turf. Book your slot.</h1>
       <p>Reserve football turfs, basketball courts, and cricket nets in a few clicks.</p>
     </div>
@@ -505,13 +38,13 @@
       <div class="toolbar-grid">
         <div class="field">
           <label for="search">Search Venue or Location</label>
-          <input type="search" id="search" placeholder="Search SMVIT, turf, court, area..." />
+          <input type="search" id="search" list="suggestions" autocomplete="off" placeholder="Search SMVIT, turf, court, area..." />
         </div>
         <div class="field">
           <label for="date">Date</label>
           <input type="date" id="date" />
         </div>
-        <div class="field">
+        <div class="field start">
           <label for="start">From</label>
           <select id="start"></select>
         </div>
@@ -526,11 +59,15 @@
         <button type="button" class="reset-btn" id="reset-filters">Reset</button>
       </div>
 
+      <div class="slots" id="slots" role="group" aria-label="Start time"></div>
+
       <div class="chips" id="sport-chips" role="group" aria-label="Filter by sport">
         <button type="button" class="chip active" data-sport="all">All Sports</button>
         <button type="button" class="chip" data-sport="football">Football</button>
         <button type="button" class="chip" data-sport="cricket">Cricket</button>
         <button type="button" class="chip" data-sport="basketball">Basketball</button>
+        <button type="button" class="chip" data-sport="badminton">Badminton</button>
+        <button type="button" class="chip" data-sport="tennis">Tennis</button>
       </div>
     </div>
 
@@ -540,7 +77,7 @@
     </div>
 
     <div class="grid" id="facilities">
-      <div class="empty-state">Loading venues...</div>
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
     </div>
 
     <div class="section-head" id="bookings-section">
@@ -552,6 +89,8 @@
       <div class="empty-state">Login to see your bookings.</div>
     </div>
   </main>
+
+  <datalist id="suggestions"></datalist>
 
   <div class="toast-wrap">
     <p id="message" role="status" aria-live="polite"></p>
@@ -570,20 +109,68 @@
     $("date").min = $("date").value = today;
     for (let h = 6; h <= 22; h++) $("start").add(new Option(hour(h), hour(h)));
 
+    for (const o of $("start").options) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "slot"; b.textContent = o.value;
+      b.onclick = () => { $("start").value = o.value; markSlot(); };
+      $("slots").append(b);
+    }
+    function markSlot() {
+      for (const b of $("slots").children) {
+        const on = b.textContent === $("start").value;
+        b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
+      }
+    }
+    markSlot();
+
+    document.querySelectorAll(".nav-link").forEach(a => a.addEventListener("click", () => {
+      document.querySelectorAll(".nav-link").forEach(x => x.removeAttribute("aria-current"));
+      a.setAttribute("aria-current", "true");
+    }));
+
     let allFacilities = [];
     let selectedSport = "all";
 
-    function notify(msg) {
+    let toastTimer;
+    function notify(msg, type = "error") {
       $("message").textContent = msg;
+      $("message").className = type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("message").textContent = "", 6000);
     }
 
-    function getVenueImage(facility) {
-      const text = `${facility.name || ""} ${facility.sport || ""}`.toLowerCase();
-      if (text.includes("basket")) return "./images/basketball.jpg";
-      if (text.includes("cricket")) return "./images/cricket.jpg";
-      if (text.includes("foot") || text.includes("soccer")) return "./images/football.jpg";
-      if (text.includes("smvit") || text.includes("turf")) return "./images/turf.jpg";
-      return "./images/turf.jpg";
+    function showState(list, text, label, action) {
+      const box = document.createElement("div");
+      box.className = "empty-state";
+      box.textContent = text;
+      if (label) {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.textContent = label; btn.onclick = action;
+        box.append(btn);
+      }
+      list.replaceChildren(box);
+    }
+
+    const unsplash = ids => ids.map(i => `https://images.unsplash.com/photo-${i}?fm=jpg&q=80&w=1600&auto=format&fit=crop`);
+    const PHOTOS = {
+      football: unsplash(["1780255440268-294ac67d0d9a", "1574629810360-7efbbe195018", "1560272564-c83b66b1ad12", "1543326727-cf6c39e8f84c", "1508087625439-de3978963553", "1606925797300-0b35e9d1794e"]),
+      cricket: unsplash(["1633498023978-9776f9cabedf", "1776229705214-a0cb6fe5f159", "1774600551377-b019341b8b3c", "1774600551660-1065d43c1587", "1750716413444-c8a957fcf35c"]),
+      basketball: unsplash(["1602105320811-f504e5ff5011", "1774289788730-dbfdc057b813", "1577471488278-16eec37ffcc2", "1770679119803-40fbc5556d0f", "1762025892133-29d96f24b321"]),
+      badminton: unsplash(["1782892937143-2dc93cb5cd63"]),
+      tennis: [342361, 342360, 11915643, 8542679, 13124397].map(i => `https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&w=1600`)
+    };
+    const assigned = new Map();
+
+    // each venue keeps its own photo; no photo is given to two venues
+    function getVenueImages(f) {
+      const text = `${f.name || ""} ${f.sport || ""}`.toLowerCase();
+      const sport = Object.keys(PHOTOS).find(k => text.includes(k))
+        || (text.includes("turf") || text.includes("soccer") ? "football" : null);
+      if (!assigned.has(f.id) && sport) {
+        const taken = new Set(assigned.values());
+        assigned.set(f.id, PHOTOS[sport].find(url => !taken.has(url)));
+      }
+      return [f.imageUrl, assigned.get(f.id)].filter(Boolean);
     }
 
     function renderFacilities() {
@@ -603,7 +190,7 @@
       list.innerHTML = "";
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty-state">No venues match your filters.</div>`;
+        showState(list, "No venues match your filters.", "Clear filters", () => $("reset-filters").click());
         return;
       }
 
@@ -615,9 +202,11 @@
         media.className = "venue-media";
 
         const img = document.createElement("img");
-        img.src = getVenueImage(f);
+        const sources = getVenueImages(f);
+        img.onerror = () => sources.length ? (img.src = sources.shift()) : media.remove();
+        img.src = sources.shift();
         img.alt = f.name || f.sport || "Sports venue";
-        img.loading = "lazy";
+        
 
         const overlay = document.createElement("div");
         overlay.className = "media-overlay";
@@ -645,7 +234,7 @@
 
         const loc = document.createElement("p");
         loc.className = "venue-loc";
-        loc.textContent = f.location || "Bengaluru";
+        loc.textContent = [f.sport, f.location || "Bengaluru"].filter(Boolean).join(", ");
 
         const footer = document.createElement("div");
         footer.className = "venue-footer";
@@ -670,10 +259,12 @@
       const list = $("facilities");
       try {
         allFacilities = await getActiveFacilities();
+        const words = new Set(allFacilities.flatMap(f => [f.name, f.location, f.sport]).filter(Boolean));
+        $("suggestions").replaceChildren(...[...words].map(w => new Option(w)));
         renderFacilities();
       } catch (err) {
         $("venue-count").textContent = "Error";
-        list.innerHTML = `<div class="empty-state">${err.message}</div>`;
+        showState(list, `Couldn't load venues. ${err.message}`, "Try again", loadFacilities);
       }
     }
 
@@ -683,6 +274,7 @@
       if (end > 23) return notify("Bookings must end by 23:00.");
 
       button.disabled = true;
+      button.textContent = "Booking...";
       try {
         await createBooking({
           facilityId,
@@ -690,16 +282,19 @@
           startTime: hour(start),
           endTime: hour(end)
         });
-        notify("Booked! Waiting for admin to confirm.");
+        const venue = allFacilities.find(f => f.id === facilityId)?.name || "Your slot";
+        notify(`Booked: ${venue}, ${$("date").value}, ${hour(start)} to ${hour(end)}. Waiting for admin to confirm.`, "success");
         await loadBookings();
       } catch (err) {
         notify(err.message);
       }
       button.disabled = false;
+      button.textContent = "Book Slot";
     }
 
     async function loadBookings() {
       const list = $("bookings");
+      if (!list.querySelector(".booking-card")) list.innerHTML = `<div class="skeleton"></div>`;
       try {
         const items = await getMyBookings();
         $("booking-count").textContent = `${items.length} total`;
@@ -739,7 +334,7 @@
             btn.onclick = async () => {
               if (!confirm("Cancel this booking?")) return;
               try {
-                notify(await cancelBooking(b.id));
+                notify(await cancelBooking(b.id), "success");
                 await loadBookings();
               } catch (err) {
                 notify(err.message);
@@ -752,7 +347,7 @@
           list.append(card);
         }
       } catch (err) {
-        list.innerHTML = `<div class="empty-state">${err.message}</div>`;
+        showState(list, `Couldn't load your bookings. ${err.message}`, "Try again", loadBookings);
       }
     }
 
@@ -769,6 +364,7 @@
       $("search").value = "";
       $("date").value = today;
       $("start").value = "06:00";
+      markSlot();
       $("hours").value = "1";
       selectedSport = "all";
       document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.sport === "all"));

@@ -7,76 +7,27 @@
 
     <title>PlaySpot | Login</title>
 
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #eaf2ed;
-            margin: 0;
-            padding: 40px 15px;
-        }
-
-        .container {
-            max-width: 400px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #00000020;
-        }
-
-        h1 {
-            text-align: center;
-            color: #174b37;
-        }
-
-        h3 {
-            color: #174b37;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #174b37;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background: #267d56;
-        }
-
-        hr {
-            margin: 30px 0;
-            border: 1px solid #eee;
-        }
-
-        #message {
-            text-align: center;
-            font-weight: bold;
-        }
-
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="playspot.css">
 
 </head>
 
 <body>
 
-    <div class="container">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html"><span class="brand-mark">PS</span><span>PlaySpot</span></a>
+            <nav class="nav">
+                <a class="nav-link" href="index.html">Venues</a>
+                <button type="button" id="theme-toggle">Theme</button>
+            </nav>
+        </div>
+    </header>
 
-        <h1>⚽ PlaySpot</h1>
+    <main class="auth">
+
+        <h1>Your account</h1>
 
         <h3>Create Account</h3>
 
@@ -146,7 +97,7 @@
 
         <button id="logoutBtn" hidden>Logout</button>
 
-    </div>
+    </main>
 
     <script type="module" src="./js/auth.js"></script>
 

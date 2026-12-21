@@ -1,0 +1,82 @@
+:root{color-scheme:light;--bg:#F8FAF7;--bg2:#F0F5EF;--card:#fff;--accent:#238A45;--on:#fff;--text:#17221A;--muted:#69766C;--line:#E1E9E0}
+:root[data-theme=dark]{color-scheme:dark;--bg:#090D0B;--bg2:#0E1510;--card:#121A15;--accent:#B6F23A;--on:#090D0B;--text:#F4F7F3;--muted:#9AA69C;--line:#26332A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:0 14px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-inner,.container{max-width:1200px;margin:auto;padding:0 24px}
+.topbar-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font:800 20px 'Plus Jakarta Sans',sans-serif}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{background:var(--accent);color:var(--on);border-radius:6px;padding:4px 9px;font:800 18px 'Plus Jakarta Sans',sans-serif}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.nav-link:hover,.nav-link[aria-current]{color:var(--accent)}
+.account-btn{border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+.hero{min-height:460px;display:flex;align-items:flex-end;color:#F4F7F3;background:linear-gradient(#090d0b30,#090d0bd9),url("https://images.pexels.com/photos/39264625/pexels-photo-39264625.jpeg?auto=compress&cs=tinysrgb&w=1920") center/cover,#17221A}
+.hero-inner{width:100%;max-width:1200px;margin:auto;padding:0 24px 56px}
+.hero h1{font:800 clamp(36px,6vw,68px)/1.02 'Plus Jakarta Sans',sans-serif;max-width:14ch;margin-bottom:14px}
+.toolbar{margin-top:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.toolbar-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+.field{display:grid;gap:5px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select{width:100%}
+.field.start{display:none}
+.slots,.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slot{min-width:72px}
+.slot.active,.chip.active{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:48px 0 18px;scroll-margin-top:90px}
+.count-text,.venue-loc,.booking-meta,.price-label{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.venue-card{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.venue-media{position:relative;aspect-ratio:16/10}
+.venue-media img{width:100%;height:100%;object-fit:cover}
+.media-overlay{display:none}
+.venue-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.venue-footer{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.price-label{display:none}
+.price-val{font:700 19px 'Plus Jakarta Sans',sans-serif}
+.book-btn{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.bookings-list{display:grid;gap:10px;padding-bottom:64px}
+.booking-card{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.booking-right{display:flex;align-items:center;gap:14px}
+.status-badge{text-transform:capitalize;font-weight:600;color:var(--muted)}
+.status-badge.confirmed{color:var(--accent)}
+.empty-state{grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);background:var(--bg2);border-radius:8px}
+.toast-wrap{position:fixed;left:16px;right:16px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+#message:not(:empty){background:var(--card);border:1px solid var(--accent);border-radius:6px;padding:12px 18px}
+@media(max-width:800px){.toolbar-grid{grid-template-columns:1fr 1fr}.field:first-child{grid-column:1/-1}.venue-card{grid-column:span 3}.slots{flex-wrap:nowrap;overflow-x:auto;padding:3px}}
+@media(max-width:560px){.venue-card{grid-column:1/-1}.hero{min-height:360px}}
+button,input,select,.account-btn,.nav-link,.venue-card{transition:border-color .18s,background-color .18s,color .18s,transform .18s}
+.venue-media{background:var(--bg2);overflow:hidden}
+.venue-media img{transition:transform .35s}
+@media(hover:hover){.venue-card:hover{border-color:var(--accent);transform:translateY(-3px)}.venue-card:hover img{transform:scale(1.03)}.account-btn:hover{border-color:var(--accent)}}
+button:active:not(:disabled){transform:scale(.97)}
+.venue-card{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.3}}
+.skeleton{grid-column:span 2;height:300px;border-radius:8px;background:var(--bg2);animation:pulse 1.2s ease-in-out infinite alternate}
+.bookings-list .skeleton{height:80px}
+@keyframes pulse{to{opacity:.45}}
+.empty-state button{display:block;margin:14px auto 0}
+.toast-wrap{z-index:10}
+#message.success:not(:empty){background:var(--accent);color:var(--on);font-weight:700}
+#message.error:not(:empty){border-color:#d9534f}
+@media(max-width:800px){.skeleton{grid-column:span 3}}
+@media(max-width:560px){.skeleton{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:.18;-webkit-mask-image:var(--dots,linear-gradient(transparent,transparent));mask-image:var(--dots,linear-gradient(transparent,transparent))}
+[hidden]{display:none!important}
+.auth{max-width:420px;margin:32px auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.auth h1{font-size:28px;margin-bottom:18px}
+.auth h3{margin-bottom:10px}
+.auth input,.auth button{display:block;width:100%;margin-bottom:12px}
+.auth form button{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.auth hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.auth #message{font-weight:700;margin:12px 0}
+@media(max-width:480px){.auth{margin:16px;padding:20px}}
