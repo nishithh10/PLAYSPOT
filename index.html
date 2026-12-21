@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlaySpot</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #eaf2ed; color: #222; margin: 0; }
+  header { background: #174b37; color: white; padding: 15px 20px; display: flex; justify-content: space-between; }
+  header a { color: white; }
+  main { max-width: 800px; margin: auto; padding: 15px; }
+  h2, h3 { color: #174b37; }
+  .card { background: white; padding: 18px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 2px 8px #0002; }
+  button, input, select { font-size: 15px; padding: 9px; margin: 4px 6px 4px 0; border-radius: 6px; border: 1px solid #ccc; }
+  button { background: #174b37; color: white; border: none; cursor: pointer; }
+  #message { font-weight: bold; position: sticky; top: 0; background: #eaf2ed; padding: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <strong>⚽ PlaySpot</strong>
+  <a href="login.html" id="account">Login / Register</a>
+</header>
+<main>
+  <p id="message"></p>
+
+  <h2>Book a facility</h2>
+  <label>Date <input type="date" id="date"></label>
+  <label>From <select id="start"></select></label>
+  <label>Hours <select id="hours"><option>1</option><option>2</option><option>3</option></select></label>
+  <div id="facilities">Loading...</div>
+
+  <h2>My bookings</h2>
+  <div id="bookings">Login to see your bookings.</div>
+</main>
+
+<script type="module">
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { auth } from "./js/firebase.js";
+import { getActiveFacilities } from "./js/facilities.js";
+import { createBooking, getMyBookings, cancelBooking } from "./js/booking.js";
+
+const $ = id => document.getElementById(id);
+const hour = h => String(h).padStart(2, "0") + ":00";
+
+// Today in local time, as YYYY-MM-DD
+const today = new Date().toLocaleDateString("en-CA");
+$("date").min = $("date").value = today;
+for (let h = 6; h <= 22; h++) $("start").add(new Option(hour(h)));
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+function card(parent, title, details) {
+  const box = add(parent, "div", "");
+  box.className = "card";
+  add(box, "h3", title);
+  add(box, "p", details);
+  return box;
+}
+
+async function loadFacilities() {
+  const list = $("facilities");
+  try {
+    const items = await getActiveFacilities();
+    list.textContent = items.length ? "" : "No facilities yet.";
+    for (const f of items) {
+      const box = card(list, f.name, `${f.sport} · ${f.location} · ₹${f.pricePerHour}/hour`);
+      const button = add(box, "button", "Book");
+      button.onclick = () => book(f.id, button);
+    }
+  } catch (err) {
+    list.textContent = err.message;
+  }
+}
+
+async function book(facilityId, button) {
+  const start = Number($("start").value.slice(0, 2));
+  const end = start + Number($("hours").value);
+  if (end > 23) return $("message").textContent = "Bookings must end by 23:00.";
+
+  button.disabled = true;
+  try {
+    await createBooking({ facilityId, date: $("date").value, startTime: hour(start), endTime: hour(end) });
+    $("message").textContent = "Booked! Waiting for admin to confirm.";
+    await loadBookings();
+  } catch (err) {
+    $("message").textContent = err.message;
+  }
+  button.disabled = false;
+}
+
+async function loadBookings() {
+  const list = $("bookings");
+  try {
+    const items = await getMyBookings();
+    list.textContent = items.length ? "" : "No bookings yet.";
+    for (const b of items) {
+      const box = card(list, b.facilityName,
+        `${b.date}, ${b.startTime}–${b.endTime} · ₹${b.totalPrice} · ${b.status}`);
+      if (b.status === "cancelled") continue;
+      add(box, "button", "Cancel").onclick = async () => {
+        if (!confirm("Cancel this booking?")) return;
+        try {
+          $("message").textContent = await cancelBooking(b.id);
+          await loadBookings();
+        } catch (err) {
+          $("message").textContent = err.message;
+        }
+      };
+    }
+  } catch (err) {
+    list.textContent = err.message;
+  }
+}
+
+onAuthStateChanged(auth, user => {
+  $("account").textContent = user ? `${user.email} (account)` : "Login / Register";
+  if (user) loadBookings();
+  else $("bookings").textContent = "Login to see your bookings.";
+});
+
+loadFacilities();
+</script>
+</body>
+</html>
