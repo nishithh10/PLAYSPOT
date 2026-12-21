@@ -1,130 +1,786 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlaySpot</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #eaf2ed; color: #222; margin: 0; }
-  header { background: #174b37; color: white; padding: 15px 20px; display: flex; justify-content: space-between; }
-  header a { color: white; }
-  main { max-width: 800px; margin: auto; padding: 15px; }
-  h2, h3 { color: #174b37; }
-  .card { background: white; padding: 18px; margin-bottom: 12px; border-radius: 12px; box-shadow: 0 2px 8px #0002; }
-  button, input, select { font-size: 15px; padding: 9px; margin: 4px 6px 4px 0; border-radius: 6px; border: 1px solid #ccc; }
-  button { background: #174b37; color: white; border: none; cursor: pointer; }
-  #message { font-weight: bold; position: sticky; top: 0; background: #eaf2ed; padding: 8px 0; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlaySpot — Sports Venues in Bangalore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #eef3f0;
+      --ink: #14221b;
+      --muted: #5c6d64;
+      --border: #dde5e0;
+      --primary: #178a4e;
+      --primary-dark: #10693a;
+      --primary-soft: #e6f6ed;
+      --accent-amber: #f59e0b;
+      --danger: #c62828;
+      --danger-soft: #fdecec;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 2px 10px rgba(20, 34, 27, 0.06);
+      --shadow-float: 0 10px 28px rgba(20, 34, 27, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Top Navigation (Playo-style clean header) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #2bc46e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .nav-link:hover { background: var(--surface-subtle); color: var(--ink); }
+    .account-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .account-btn:hover { background: var(--primary-dark); }
+
+    /* Toast / Status Banner */
+    .toast-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 420px;
+    }
+    #message:empty { display: none; }
+    #message {
+      margin: 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+    }
+
+    /* Hero Strip */
+    .hero {
+      background: linear-gradient(120deg, #0f3d28 0%, #17663e 60%, #1e8752 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: -20px auto 0;
+      padding: 0 20px 56px;
+    }
+
+    /* Filter & Slot Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 14px;
+    }
+    .toolbar-top {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(3, minmax(130px, 1fr)) auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    input, select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(23, 138, 78, 0.25);
+      border-color: var(--primary);
+    }
+    .reset-btn {
+      font-family: inherit;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      height: 40px;
+    }
+    .reset-btn:hover { background: #e1eae4; }
+
+    /* Sport Filter Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+      gap: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .count-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Venue Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .venue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .venue-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+    .venue-banner {
+      height: 132px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #1b4d3e 0%, #2d8a5b 100%);
+      color: #fff;
+      position: relative;
+    }
+    .venue-banner[data-sport*="cricket" i] { background: linear-gradient(135deg, #183a5a 0%, #2563eb 100%); }
+    .venue-banner[data-sport*="badminton" i] { background: linear-gradient(135deg, #3b2667 0%, #7c3aed 100%); }
+    .venue-banner[data-sport*="pickle" i],
+    .venue-banner[data-sport*="tennis" i] { background: linear-gradient(135deg, #6b3e10 0%, #d97706 100%); }
+    .banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-bookable {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .rating-pill {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .sport-tag {
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .venue-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .venue-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .venue-loc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .venue-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+    .price-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .book-btn {
+      font-family: inherit;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .book-btn:hover:not(:disabled) { background: var(--primary-dark); }
+    .book-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Bookings Section */
+    .bookings-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .booking-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .booking-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .booking-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-badge.confirmed { background: var(--primary-soft); color: var(--primary-dark); }
+    .status-badge.cancelled { background: var(--danger-soft); color: var(--danger); }
+    .cancel-btn {
+      font-family: inherit;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #f2b8b5;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cancel-btn:hover { background: var(--danger-soft); }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 960px) {
+      .toolbar-top { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bookings-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .toolbar-top { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .city-pill { display: none; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <strong>⚽ PlaySpot</strong>
-  <a href="login.html" id="account">Login / Register</a>
-</header>
-<main>
-  <p id="message"></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">⚽</span>
+          <span>PlaySpot</span>
+        </a>
+        <span class="city-pill">📍 Bengaluru</span>
+      </div>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#venues-section">Venues</a>
+        <a class="nav-link" href="#bookings-section">My Bookings</a>
+        <a class="account-btn" href="login.html" id="account">Login / Register</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>Book a facility</h2>
-  <label>Date <input type="date" id="date"></label>
-  <label>From <select id="start"></select></label>
-  <label>Hours <select id="hours"><option>1</option><option>2</option><option>3</option></select></label>
-  <div id="facilities">Loading...</div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="breadcrumb">Home / Venues / Bengaluru / All Sports</div>
+      <h1>Sports Venues in Bengaluru</h1>
+      <p>Discover community turfs, courts, and arenas — filter by sport, pick your slot, and book instantly.</p>
+    </div>
+  </section>
 
-  <h2>My bookings</h2>
-  <div id="bookings">Login to see your bookings.</div>
-</main>
+  <main class="container">
+    <div class="toolbar" aria-label="Search and booking filters">
+      <div class="toolbar-top">
+        <div class="field">
+          <label for="search">Search Venue or Area</label>
+          <input type="search" id="search" placeholder="e.g. Indiranagar, Koramangala, Turf..." />
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+        </div>
+        <div class="field">
+          <label for="start">Start Time</label>
+          <select id="start"></select>
+        </div>
+        <div class="field">
+          <label for="hours">Duration</label>
+          <select id="hours">
+            <option value="1">1 hr</option>
+            <option value="2">2 hrs</option>
+            <option value="3">3 hrs</option>
+          </select>
+        </div>
+        <button type="button" class="reset-btn" id="reset-filters">Reset</button>
+      </div>
 
-<script type="module">
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { auth } from "./js/firebase.js";
-import { getActiveFacilities } from "./js/facilities.js";
-import { createBooking, getMyBookings, cancelBooking } from "./js/booking.js";
+      <div class="chips" id="sport-chips" role="group" aria-label="Filter by sport">
+        <button type="button" class="chip active" data-sport="all">All Sports</button>
+        <button type="button" class="chip" data-sport="football">Football</button>
+        <button type="button" class="chip" data-sport="cricket">Cricket</button>
+        <button type="button" class="chip" data-sport="badminton">Badminton</button>
+        <button type="button" class="chip" data-sport="pickleball">Pickleball</button>
+        <button type="button" class="chip" data-sport="tennis">Tennis</button>
+        <button type="button" class="chip" data-sport="basketball">Basketball</button>
+      </div>
+    </div>
 
-const $ = id => document.getElementById(id);
-const hour = h => String(h).padStart(2, "0") + ":00";
+    <div class="section-head" id="venues-section">
+      <h2>Book a Facility</h2>
+      <span class="count-text" id="venue-count">Loading venues...</span>
+    </div>
+    <div class="grid" id="facilities">
+      <div class="empty-state">Loading venues...</div>
+    </div>
 
-// Today in local time, as YYYY-MM-DD
-const today = new Date().toLocaleDateString("en-CA");
-$("date").min = $("date").value = today;
-for (let h = 6; h <= 22; h++) $("start").add(new Option(hour(h)));
+    <div class="section-head" id="bookings-section">
+      <h2>My Bookings</h2>
+      <span class="count-text" id="booking-count"></span>
+    </div>
+    <div class="bookings-list" id="bookings">
+      <div class="empty-state">Login to see your bookings.</div>
+    </div>
+  </main>
 
-function add(parent, tag, text) {
-  const el = document.createElement(tag);
-  el.textContent = text;
-  parent.append(el);
-  return el;
-}
+  <div class="toast-wrap">
+    <p id="message" role="status" aria-live="polite"></p>
+  </div>
 
-function card(parent, title, details) {
-  const box = add(parent, "div", "");
-  box.className = "card";
-  add(box, "h3", title);
-  add(box, "p", details);
-  return box;
-}
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { auth } from "./js/firebase.js";
+    import { getActiveFacilities } from "./js/facilities.js";
+    import { createBooking, getMyBookings, cancelBooking } from "./js/booking.js";
 
-async function loadFacilities() {
-  const list = $("facilities");
-  try {
-    const items = await getActiveFacilities();
-    list.textContent = items.length ? "" : "No facilities yet.";
-    for (const f of items) {
-      const box = card(list, f.name, `${f.sport} · ${f.location} · ₹${f.pricePerHour}/hour`);
-      const button = add(box, "button", "Book");
-      button.onclick = () => book(f.id, button);
+    const $ = id => document.getElementById(id);
+    const hour = h => String(h).padStart(2, "0") + ":00";
+
+    const today = new Date().toLocaleDateString("en-CA");
+    $("date").min = $("date").value = today;
+    for (let h = 6; h <= 22; h++) $("start").add(new Option(hour(h), hour(h)));
+
+    let allFacilities = [];
+    let selectedSport = "all";
+
+    function notify(msg) {
+      $("message").textContent = msg;
     }
-  } catch (err) {
-    list.textContent = err.message;
-  }
-}
 
-async function book(facilityId, button) {
-  const start = Number($("start").value.slice(0, 2));
-  const end = start + Number($("hours").value);
-  if (end > 23) return $("message").textContent = "Bookings must end by 23:00.";
+    function renderFacilities() {
+      const list = $("facilities");
+      const query = $("search").value.trim().toLowerCase();
 
-  button.disabled = true;
-  try {
-    await createBooking({ facilityId, date: $("date").value, startTime: hour(start), endTime: hour(end) });
-    $("message").textContent = "Booked! Waiting for admin to confirm.";
-    await loadBookings();
-  } catch (err) {
-    $("message").textContent = err.message;
-  }
-  button.disabled = false;
-}
+      const filtered = allFacilities.filter(f => {
+        const sport = (f.sport || "").toLowerCase();
+        const matchesSport = selectedSport === "all" || sport.includes(selectedSport);
+        const matchesQuery =
+          !query ||
+          (f.name || "").toLowerCase().includes(query) ||
+          (f.location || "").toLowerCase().includes(query) ||
+          sport.includes(query);
+        return matchesSport && matchesQuery;
+      });
 
-async function loadBookings() {
-  const list = $("bookings");
-  try {
-    const items = await getMyBookings();
-    list.textContent = items.length ? "" : "No bookings yet.";
-    for (const b of items) {
-      const box = card(list, b.facilityName,
-        `${b.date}, ${b.startTime}–${b.endTime} · ₹${b.totalPrice} · ${b.status}`);
-      if (b.status === "cancelled") continue;
-      add(box, "button", "Cancel").onclick = async () => {
-        if (!confirm("Cancel this booking?")) return;
-        try {
-          $("message").textContent = await cancelBooking(b.id);
-          await loadBookings();
-        } catch (err) {
-          $("message").textContent = err.message;
+      $("venue-count").textContent = `${filtered.length} ${filtered.length === 1 ? "venue" : "venues"} available`;
+      list.innerHTML = "";
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">No venues match your current filters.</div>`;
+        return;
+      }
+
+      for (const f of filtered) {
+        const card = document.createElement("article");
+        card.className = "venue-card";
+
+        const banner = document.createElement("div");
+        banner.className = "venue-banner";
+        banner.dataset.sport = f.sport || "";
+
+        const top = document.createElement("div");
+        top.className = "banner-top";
+
+        const bookable = document.createElement("span");
+        bookable.className = "badge-bookable";
+        bookable.textContent = "Bookable";
+
+        const rating = document.createElement("span");
+        rating.className = "rating-pill";
+        rating.textContent = f.rating ? `★ ${Number(f.rating).toFixed(1)}` : "★ Verified";
+
+        top.append(bookable, rating);
+
+        const sportPill = document.createElement("span");
+        sportPill.className = "sport-tag";
+        sportPill.textContent = f.sport || "Multi-Sport";
+
+        banner.append(top, sportPill);
+
+        const body = document.createElement("div");
+        body.className = "venue-body";
+
+        const title = document.createElement("h3");
+        title.className = "venue-title";
+        title.textContent = f.name;
+
+        const loc = document.createElement("p");
+        loc.className = "venue-loc";
+        loc.textContent = `📍 ${f.location || "Bengaluru"}`;
+
+        const footer = document.createElement("div");
+        footer.className = "venue-footer";
+
+        const priceWrap = document.createElement("div");
+        priceWrap.innerHTML = `<span class="price-label">Starts from</span><span class="price-val">₹${f.pricePerHour}/hr</span>`;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "book-btn";
+        button.textContent = "Book Slot";
+        button.onclick = () => book(f.id, button);
+
+        footer.append(priceWrap, button);
+        body.append(title, loc, footer);
+        card.append(banner, body);
+        list.append(card);
+      }
+    }
+
+    async function loadFacilities() {
+      const list = $("facilities");
+      try {
+        allFacilities = await getActiveFacilities();
+        renderFacilities();
+      } catch (err) {
+        $("venue-count").textContent = "Unable to load";
+        list.innerHTML = `<div class="empty-state">${err.message}</div>`;
+      }
+    }
+
+    async function book(facilityId, button) {
+      const start = Number($("start").value.slice(0, 2));
+      const end = start + Number($("hours").value);
+      if (end > 23) return notify("Bookings must end by 23:00.");
+
+      button.disabled = true;
+      try {
+        await createBooking({
+          facilityId,
+          date: $("date").value,
+          startTime: hour(start),
+          endTime: hour(end)
+        });
+        notify("Booked! Waiting for admin to confirm.");
+        await loadBookings();
+      } catch (err) {
+        notify(err.message);
+      }
+      button.disabled = false;
+    }
+
+    async function loadBookings() {
+      const list = $("bookings");
+      try {
+        const items = await getMyBookings();
+        $("booking-count").textContent = `${items.length} total`;
+        list.innerHTML = "";
+
+        if (!items.length) {
+          list.innerHTML = `<div class="empty-state">No bookings yet. Pick a venue above to reserve a slot.</div>`;
+          return;
         }
-      };
+
+        for (const b of items) {
+          const card = document.createElement("div");
+          card.className = "booking-card";
+
+          const left = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.textContent = b.facilityName;
+          const meta = document.createElement("p");
+          meta.className = "booking-meta";
+          meta.textContent = `${b.date} · ${b.startTime}–${b.endTime} · ₹${b.totalPrice}`;
+          left.append(h3, meta);
+
+          const right = document.createElement("div");
+          right.className = "booking-right";
+
+          const badge = document.createElement("span");
+          const status = (b.status || "pending").toLowerCase();
+          badge.className = `status-badge ${status}`;
+          badge.textContent = b.status;
+          right.append(badge);
+
+          if (status !== "cancelled") {
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "cancel-btn";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.onclick = async () => {
+              if (!confirm("Cancel this booking?")) return;
+              try {
+                notify(await cancelBooking(b.id));
+                await loadBookings();
+              } catch (err) {
+                notify(err.message);
+              }
+            };
+            right.append(cancelBtn);
+          }
+
+          card.append(left, right);
+          list.append(card);
+        }
+      } catch (err) {
+        list.innerHTML = `<div class="empty-state">${err.message}</div>`;
+      }
     }
-  } catch (err) {
-    list.textContent = err.message;
-  }
-}
 
-onAuthStateChanged(auth, user => {
-  $("account").textContent = user ? `${user.email} (account)` : "Login / Register";
-  if (user) loadBookings();
-  else $("bookings").textContent = "Login to see your bookings.";
-});
+    $("sport-chips").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      selectedSport = chip.dataset.sport;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderFacilities();
+    });
 
-loadFacilities();
-</script>
+    $("search").addEventListener("input", renderFacilities);
+    $("reset-filters").addEventListener("click", () => {
+      $("search").value = "";
+      $("date").value = today;
+      $("start").value = "06:00";
+      $("hours").value = "1";
+      selectedSport = "all";
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.sport === "all"));
+      renderFacilities();
+    });
+
+    onAuthStateChanged(auth, user => {
+      $("account").textContent = user ? `${user.email} (account)` : "Login / Register";
+      if (user) {
+        loadBookings();
+      } else {
+        $("booking-count").textContent = "";
+        $("bookings").innerHTML = `<div class="empty-state">Login to see your bookings.</div>`;
+      }
+    });
+
+    loadFacilities();
+  </script>
 </body>
 </html>
