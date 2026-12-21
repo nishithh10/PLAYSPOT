@@ -3,62 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PlaySpot — Sports Venues in Bangalore</title>
+  <title>PlaySpot — Campus & Local Sports Venues</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f5f7f6;
       --surface: #ffffff;
-      --surface-subtle: #eef3f0;
-      --ink: #14221b;
-      --muted: #5c6d64;
-      --border: #dde5e0;
-      --primary: #178a4e;
-      --primary-dark: #10693a;
-      --primary-soft: #e6f6ed;
-      --accent-amber: #f59e0b;
+      --surface-muted: #edf2ef;
+      --ink: #111b15;
+      --muted: #5a6a61;
+      --border: #dce4df;
+      --primary: #147a44;
+      --primary-hover: #0f5f35;
+      --primary-soft: #e6f5ed;
       --danger: #c62828;
       --danger-soft: #fdecec;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow-card: 0 2px 10px rgba(20, 34, 27, 0.06);
-      --shadow-float: 0 10px 28px rgba(20, 34, 27, 0.14);
+      --shadow-sm: 0 2px 10px rgba(17, 27, 21, 0.06);
+      --shadow-md: 0 12px 30px rgba(17, 27, 21, 0.14);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Navigation (Playo-style clean header) */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-    }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
     }
     .brand {
       display: inline-flex;
@@ -67,35 +63,23 @@
       text-decoration: none;
       color: var(--ink);
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #2bc46e);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
-    .city-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-    }
-    .nav-actions {
+    .nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .nav-link {
       text-decoration: none;
@@ -105,89 +89,86 @@
       padding: 8px 12px;
       border-radius: var(--radius-sm);
     }
-    .nav-link:hover { background: var(--surface-subtle); color: var(--ink); }
+    .nav-link:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
     .account-btn {
       text-decoration: none;
       background: var(--primary);
       color: #fff;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.88rem;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
-      white-space: nowrap;
-      max-width: 240px;
+      max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .account-btn:hover { background: var(--primary-dark); }
+    .account-btn:hover { background: var(--primary-hover); }
 
-    /* Toast / Status Banner */
-    .toast-wrap {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      max-width: 420px;
-    }
-    #message:empty { display: none; }
-    #message {
-      margin: 0;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-float);
-    }
-
-    /* Hero Strip */
+    /* Hero with Turf 4K background */
     .hero {
-      background: linear-gradient(120deg, #0f3d28 0%, #17663e 60%, #1e8752 100%);
+      position: relative;
+      background:
+        linear-gradient(120deg, rgba(8, 28, 17, 0.82) 0%, rgba(14, 52, 31, 0.68) 60%, rgba(10, 35, 21, 0.76) 100%),
+        url("./images/turf.jpg") center / cover no-repeat;
       color: #fff;
-      padding: 28px 20px 36px;
+      padding: 48px 20px 64px;
     }
     .hero-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
     }
-    .breadcrumb {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.78);
-      margin-bottom: 8px;
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      margin-bottom: 12px;
     }
     .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
     .hero p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.96rem;
+      max-width: 560px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
     }
 
-    /* Main Container */
+    /* Main Layout */
     .container {
-      max-width: 1200px;
-      margin: -20px auto 0;
-      padding: 0 20px 56px;
+      max-width: 1180px;
+      margin: -34px auto 0;
+      padding: 0 20px 64px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Filter & Slot Toolbar */
+    /* Search & Slot Bar */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       display: grid;
       gap: 14px;
     }
-    .toolbar-top {
+    .toolbar-grid {
       display: grid;
-      grid-template-columns: 1.6fr repeat(3, minmax(130px, 1fr)) auto;
+      grid-template-columns: 1.6fr repeat(3, minmax(120px, 1fr)) auto;
       gap: 10px;
       align-items: end;
     }
@@ -197,10 +178,10 @@
       gap: 5px;
     }
     .field label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
     input, select {
@@ -214,7 +195,7 @@
       width: 100%;
     }
     input:focus, select:focus {
-      outline: 2px solid rgba(23, 138, 78, 0.25);
+      outline: 2px solid rgba(20, 122, 68, 0.22);
       border-color: var(--primary);
     }
     .reset-btn {
@@ -222,21 +203,20 @@
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      background: var(--surface-muted);
       color: var(--ink);
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
       height: 40px;
     }
-    .reset-btn:hover { background: #e1eae4; }
+    .reset-btn:hover { background: #e2ebe5; }
 
     /* Sport Filter Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
     .chip {
       font-family: inherit;
@@ -245,7 +225,7 @@
       color: var(--muted);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -254,120 +234,119 @@
     .chip.active {
       background: var(--primary-soft);
       border-color: var(--primary);
-      color: var(--primary-dark);
+      color: var(--primary-hover);
     }
 
-    /* Section Header */
+    /* Section Head */
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin: 26px 0 14px;
+      margin: 28px 0 14px;
       gap: 12px;
     }
     .section-head h2 {
       margin: 0;
       font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
     .count-text {
       color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
     /* Venue Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .venue-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .venue-card:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-float);
+      box-shadow: var(--shadow-md);
     }
-    .venue-banner {
-      height: 132px;
-      padding: 14px;
+    .venue-media {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+      background: #1a2d22;
+    }
+    .venue-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .venue-card:hover .venue-media img { transform: scale(1.04); }
+    .media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(135deg, #1b4d3e 0%, #2d8a5b 100%);
-      color: #fff;
-      position: relative;
+      padding: 12px;
     }
-    .venue-banner[data-sport*="cricket" i] { background: linear-gradient(135deg, #183a5a 0%, #2563eb 100%); }
-    .venue-banner[data-sport*="badminton" i] { background: linear-gradient(135deg, #3b2667 0%, #7c3aed 100%); }
-    .venue-banner[data-sport*="pickle" i],
-    .venue-banner[data-sport*="tennis" i] { background: linear-gradient(135deg, #6b3e10 0%, #d97706 100%); }
-    .banner-top {
+    .media-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
-    .badge-bookable {
+    .pill-light {
       background: rgba(255, 255, 255, 0.94);
-      color: var(--primary-dark);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .rating-pill {
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 0.8rem;
+      color: var(--primary-hover);
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 9px;
-      border-radius: 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
-    .sport-tag {
+    .sport-pill {
       align-self: flex-start;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(17, 27, 21, 0.72);
+      backdrop-filter: blur(4px);
       color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
     .venue-body {
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       flex: 1;
     }
     .venue-title {
       margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .venue-loc {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
     .venue-footer {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -375,9 +354,10 @@
       gap: 10px;
     }
     .price-label {
-      font-size: 0.75rem;
-      color: var(--muted);
       display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
     }
     .price-val {
       font-size: 1.05rem;
@@ -391,11 +371,11 @@
       border: none;
       border-radius: var(--radius-sm);
       padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .book-btn:hover:not(:disabled) { background: var(--primary-dark); }
+    .book-btn:hover:not(:disabled) { background: var(--primary-hover); }
     .book-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Bookings Section */
@@ -408,8 +388,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -440,7 +420,7 @@
       background: #fef3c7;
       color: #92400e;
     }
-    .status-badge.confirmed { background: var(--primary-soft); color: var(--primary-dark); }
+    .status-badge.confirmed { background: var(--primary-soft); color: var(--primary-hover); }
     .status-badge.cancelled { background: var(--danger-soft); color: var(--danger); }
     .cancel-btn {
       font-family: inherit;
@@ -450,7 +430,7 @@
       border-radius: var(--radius-sm);
       padding: 6px 12px;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
     .cancel-btn:hover { background: var(--danger-soft); }
@@ -459,35 +439,52 @@
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
-      padding: 28px;
+      padding: 32px;
       text-align: center;
       color: var(--muted);
       grid-column: 1 / -1;
     }
 
+    /* Toast Notification */
+    .toast-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 420px;
+    }
+    #message:empty { display: none; }
+    #message {
+      margin: 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #111b15;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
     @media (max-width: 960px) {
-      .toolbar-top { grid-template-columns: 1fr 1fr; }
+      .toolbar-grid { grid-template-columns: 1fr 1fr; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bookings-list { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .toolbar-top { grid-template-columns: 1fr; }
+      .toolbar-grid { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
-      .city-pill { display: none; }
+      .hero { padding: 36px 16px 52px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <a class="brand" href="index.html">
-          <span class="brand-mark">⚽</span>
-          <span>PlaySpot</span>
-        </a>
-        <span class="city-pill">📍 Bengaluru</span>
-      </div>
-      <nav class="nav-actions">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PS</span>
+        <span>PlaySpot</span>
+      </a>
+      <nav class="nav">
         <a class="nav-link" href="#venues-section">Venues</a>
         <a class="nav-link" href="#bookings-section">My Bookings</a>
         <a class="account-btn" href="login.html" id="account">Login / Register</a>
@@ -497,25 +494,25 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="breadcrumb">Home / Venues / Bengaluru / All Sports</div>
-      <h1>Sports Venues in Bengaluru</h1>
-      <p>Discover community turfs, courts, and arenas — filter by sport, pick your slot, and book instantly.</p>
+      <span class="hero-kicker">Bengaluru · Campus & Community</span>
+      <h1>Find your turf. Book your slot.</h1>
+      <p>Reserve football turfs, basketball courts, and cricket nets in a few clicks.</p>
     </div>
   </section>
 
   <main class="container">
-    <div class="toolbar" aria-label="Search and booking filters">
-      <div class="toolbar-top">
+    <div class="toolbar" aria-label="Search and booking slot controls">
+      <div class="toolbar-grid">
         <div class="field">
-          <label for="search">Search Venue or Area</label>
-          <input type="search" id="search" placeholder="e.g. Indiranagar, Koramangala, Turf..." />
+          <label for="search">Search Venue or Location</label>
+          <input type="search" id="search" placeholder="Search SMVIT, turf, court, area..." />
         </div>
         <div class="field">
           <label for="date">Date</label>
           <input type="date" id="date" />
         </div>
         <div class="field">
-          <label for="start">Start Time</label>
+          <label for="start">From</label>
           <select id="start"></select>
         </div>
         <div class="field">
@@ -533,17 +530,15 @@
         <button type="button" class="chip active" data-sport="all">All Sports</button>
         <button type="button" class="chip" data-sport="football">Football</button>
         <button type="button" class="chip" data-sport="cricket">Cricket</button>
-        <button type="button" class="chip" data-sport="badminton">Badminton</button>
-        <button type="button" class="chip" data-sport="pickleball">Pickleball</button>
-        <button type="button" class="chip" data-sport="tennis">Tennis</button>
         <button type="button" class="chip" data-sport="basketball">Basketball</button>
       </div>
     </div>
 
     <div class="section-head" id="venues-section">
-      <h2>Book a Facility</h2>
+      <h2>Available Venues</h2>
       <span class="count-text" id="venue-count">Loading venues...</span>
     </div>
+
     <div class="grid" id="facilities">
       <div class="empty-state">Loading venues...</div>
     </div>
@@ -552,6 +547,7 @@
       <h2>My Bookings</h2>
       <span class="count-text" id="booking-count"></span>
     </div>
+
     <div class="bookings-list" id="bookings">
       <div class="empty-state">Login to see your bookings.</div>
     </div>
@@ -581,26 +577,33 @@
       $("message").textContent = msg;
     }
 
+    function getVenueImage(facility) {
+      const text = `${facility.name || ""} ${facility.sport || ""}`.toLowerCase();
+      if (text.includes("basket")) return "./images/basketball.jpg";
+      if (text.includes("cricket")) return "./images/cricket.jpg";
+      if (text.includes("foot") || text.includes("soccer")) return "./images/football.jpg";
+      if (text.includes("smvit") || text.includes("turf")) return "./images/turf.jpg";
+      return "./images/turf.jpg";
+    }
+
     function renderFacilities() {
       const list = $("facilities");
       const query = $("search").value.trim().toLowerCase();
 
       const filtered = allFacilities.filter(f => {
         const sport = (f.sport || "").toLowerCase();
-        const matchesSport = selectedSport === "all" || sport.includes(selectedSport);
-        const matchesQuery =
-          !query ||
-          (f.name || "").toLowerCase().includes(query) ||
-          (f.location || "").toLowerCase().includes(query) ||
-          sport.includes(query);
+        const name = (f.name || "").toLowerCase();
+        const loc = (f.location || "").toLowerCase();
+        const matchesSport = selectedSport === "all" || sport.includes(selectedSport) || name.includes(selectedSport);
+        const matchesQuery = !query || name.includes(query) || loc.includes(query) || sport.includes(query);
         return matchesSport && matchesQuery;
       });
 
-      $("venue-count").textContent = `${filtered.length} ${filtered.length === 1 ? "venue" : "venues"} available`;
+      $("venue-count").textContent = `${filtered.length} ${filtered.length === 1 ? "venue" : "venues"}`;
       list.innerHTML = "";
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty-state">No venues match your current filters.</div>`;
+        list.innerHTML = `<div class="empty-state">No venues match your filters.</div>`;
         return;
       }
 
@@ -608,28 +611,30 @@
         const card = document.createElement("article");
         card.className = "venue-card";
 
-        const banner = document.createElement("div");
-        banner.className = "venue-banner";
-        banner.dataset.sport = f.sport || "";
+        const media = document.createElement("div");
+        media.className = "venue-media";
+
+        const img = document.createElement("img");
+        img.src = getVenueImage(f);
+        img.alt = f.name || f.sport || "Sports venue";
+        img.loading = "lazy";
+
+        const overlay = document.createElement("div");
+        overlay.className = "media-overlay";
 
         const top = document.createElement("div");
-        top.className = "banner-top";
-
-        const bookable = document.createElement("span");
-        bookable.className = "badge-bookable";
-        bookable.textContent = "Bookable";
-
-        const rating = document.createElement("span");
-        rating.className = "rating-pill";
-        rating.textContent = f.rating ? `★ ${Number(f.rating).toFixed(1)}` : "★ Verified";
-
-        top.append(bookable, rating);
+        top.className = "media-top";
+        const badge = document.createElement("span");
+        badge.className = "pill-light";
+        badge.textContent = "Bookable";
+        top.append(badge);
 
         const sportPill = document.createElement("span");
-        sportPill.className = "sport-tag";
-        sportPill.textContent = f.sport || "Multi-Sport";
+        sportPill.className = "sport-pill";
+        sportPill.textContent = f.sport || "Sports Venue";
 
-        banner.append(top, sportPill);
+        overlay.append(top, sportPill);
+        media.append(img, overlay);
 
         const body = document.createElement("div");
         body.className = "venue-body";
@@ -640,13 +645,13 @@
 
         const loc = document.createElement("p");
         loc.className = "venue-loc";
-        loc.textContent = `📍 ${f.location || "Bengaluru"}`;
+        loc.textContent = f.location || "Bengaluru";
 
         const footer = document.createElement("div");
         footer.className = "venue-footer";
 
         const priceWrap = document.createElement("div");
-        priceWrap.innerHTML = `<span class="price-label">Starts from</span><span class="price-val">₹${f.pricePerHour}/hr</span>`;
+        priceWrap.innerHTML = `<span class="price-label">Price</span><span class="price-val">₹${f.pricePerHour}/hr</span>`;
 
         const button = document.createElement("button");
         button.type = "button";
@@ -656,7 +661,7 @@
 
         footer.append(priceWrap, button);
         body.append(title, loc, footer);
-        card.append(banner, body);
+        card.append(media, body);
         list.append(card);
       }
     }
@@ -667,7 +672,7 @@
         allFacilities = await getActiveFacilities();
         renderFacilities();
       } catch (err) {
-        $("venue-count").textContent = "Unable to load";
+        $("venue-count").textContent = "Error";
         list.innerHTML = `<div class="empty-state">${err.message}</div>`;
       }
     }
@@ -701,7 +706,7 @@
         list.innerHTML = "";
 
         if (!items.length) {
-          list.innerHTML = `<div class="empty-state">No bookings yet. Pick a venue above to reserve a slot.</div>`;
+          list.innerHTML = `<div class="empty-state">No bookings yet.</div>`;
           return;
         }
 
@@ -720,18 +725,18 @@
           const right = document.createElement("div");
           right.className = "booking-right";
 
-          const badge = document.createElement("span");
           const status = (b.status || "pending").toLowerCase();
+          const badge = document.createElement("span");
           badge.className = `status-badge ${status}`;
           badge.textContent = b.status;
           right.append(badge);
 
           if (status !== "cancelled") {
-            const cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "cancel-btn";
-            cancelBtn.textContent = "Cancel";
-            cancelBtn.onclick = async () => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cancel-btn";
+            btn.textContent = "Cancel";
+            btn.onclick = async () => {
               if (!confirm("Cancel this booking?")) return;
               try {
                 notify(await cancelBooking(b.id));
@@ -740,7 +745,7 @@
                 notify(err.message);
               }
             };
-            right.append(cancelBtn);
+            right.append(btn);
           }
 
           card.append(left, right);
