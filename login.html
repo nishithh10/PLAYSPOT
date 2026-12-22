@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlaySpot | Login</title>
+
+    <style>
+        :root { --ink:#111b15; --muted:#718078; --green:#a8ed61; --deep:#102018; --line:#e4ebe5; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; padding:34px 18px; display:grid; place-items:center; font-family:Inter,Arial,sans-serif; color:var(--ink); background:linear-gradient(135deg,#edf4ee 0%,#f8faf7 55%,#e8f2e8 100%); }
+        .container { width:min(100%,460px); margin:auto; background:#fff; padding:34px; border:1px solid #e8eee8; border-radius:22px; box-shadow:0 22px 60px #14251a14; }
+        .brand { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:25px; color:var(--deep); font-weight:850; letter-spacing:2px; font-size:20px; }
+        .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:var(--green); font-size:21px; letter-spacing:0; }
+        h1 { margin:0 0 7px; text-align:center; font-size:28px; letter-spacing:-1px; }
+        .intro { margin:0 0 25px; text-align:center; color:var(--muted); font-size:14px; line-height:1.6; }
+        h3 { color:var(--deep); font-size:15px; margin:0 0 13px; }
+        input { width:100%; padding:13px 14px; margin:0 0 12px; border:1px solid #dfe7df; border-radius:10px; background:#fbfdfb; font-size:14px; outline:none; transition:.2s; }
+        input:focus { border-color:#8fcf51; box-shadow:0 0 0 3px #a8ed612b; }
+        button, .action-link { width:100%; min-height:46px; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 16px; border:0; border-radius:10px; background:var(--green); color:#142014; font-size:14px; font-weight:750; text-decoration:none; cursor:pointer; transition:transform .18s,background .18s; }
+        button:hover, .action-link:hover { background:#96df4d; transform:translateY(-1px); }
+        hr { margin:25px 0; border:0; border-top:1px solid var(--line); }
+        #message { min-height:20px; margin:17px 0 8px; text-align:center; font-size:13px; font-weight:650; }
+        #signedInAs { margin:8px 0 14px; text-align:center; color:var(--muted); font-size:13px; }
+        .signed-actions { display:grid; gap:10px; margin-top:12px; }
+        .secondary-link { background:#f0f5ef; color:#26382a; }
+        .secondary-link:hover { background:#e5eee3; }
+        [hidden] { display:none !important; }
+        @media(max-width:480px) { body { padding:18px 12px; } .container { padding:26px 21px; border-radius:18px; } }
+    </style>
+
+</head>
+
+<body>
+    <main class="container">
+        <div class="brand"><span class="brand-mark">P</span><span>PLAYSPOT</span></div>
+        <h1>Find your game.</h1>
+        <p class="intro">Sign in or create an account to discover sports facilities and book your next session.</p>
+
+        <section id="authForms">
+            <h3>Create an account</h3>
+            <form id="registerForm">
+                <input type="text" id="registerName" placeholder="Full name" autocomplete="name" required>
+                <input type="email" id="registerEmail" placeholder="Email address" autocomplete="email" required>
+                <input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)" minlength="6" autocomplete="new-password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" minlength="6" autocomplete="new-password" required>
+                <button type="submit">Create account <span>→</span></button>
+            </form>
+            <hr>
+            <h3>Already have an account?</h3>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
+                <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                <button type="submit">Log in <span>→</span></button>
+            </form>
+        </section>
+
+        <p id="message" role="status" aria-live="polite"></p>
+        <p id="signedInAs"></p>
+        <div class="signed-actions" id="signedInActions" hidden>
+            <a class="action-link" id="goBookingBtn" href="booking.html">Book a ground <span>→</span></a>
+            <a class="action-link secondary-link" href="my-bookings.html">View my bookings</a>
+            <a class="action-link secondary-link" href="account.html">My account</a>
+        </div>
+        <button id="logoutBtn" hidden style="margin-top:12px;background:#f4e9e8;color:#8d3732;">Log out</button>
+    </main>
+
+    <script type="module" src="./js/auth.js"></script>
+
+</body>
+</html>

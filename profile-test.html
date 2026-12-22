@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PlaySpot Profile Test</title>
+</head>
+
+<body>
+
+    <h1>PlaySpot - My Profile</h1>
+
+    <p id="status">Checking login...</p>
+
+    <hr>
+
+    <h2>My Account</h2>
+
+    <form id="profileForm">
+
+        <label>Full Name:</label><br>
+        <input type="text" id="fullName" required>
+        <br><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email" disabled>
+        <br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="tel" id="phoneNumber"
+            placeholder="Enter phone number">
+        <br><br>
+
+        <label>Account Role:</label><br>
+        <input type="text" id="role" disabled>
+        <br><br>
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script type="module">
+
+        import { auth } from "./js/firebase.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import {
+            getUserProfile,
+            updateUserProfile
+        } from "./js/profile.js";
+
+
+        const form = document.getElementById("profileForm");
+        const message = document.getElementById("message");
+
+        form.hidden = true;
+
+
+        // LOAD USER PROFILE
+
+        onAuthStateChanged(auth, async (user) => {
+
+            if (!user) {
+
+                document.getElementById("status").textContent =
+                    "Please login first. Open login.html.";
+
+                return;
+
+            }
+
+            try {
+
+                const profile = await getUserProfile();
+
+                document.getElementById("status").textContent =
+                    "Profile loaded successfully!";
+
+                document.getElementById("fullName").value =
+                    profile.fullName || "";
+
+                document.getElementById("email").value =
+                    profile.email || "";
+
+                document.getElementById("phoneNumber").value =
+                    profile.phoneNumber || "";
+
+                document.getElementById("role").value =
+                    profile.role || "user";
+
+                form.hidden = false;
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                message.textContent = error.message;
+
+            }
+
+        });
+
+
+        // UPDATE USER PROFILE
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            try {
+
+                message.textContent = "Updating profile...";
+
+                const updatedProfile = await updateUserProfile({
+
+                    fullName:
+                        document.getElementById("fullName").value,
+
+                    phoneNumber:
+                        document.getElementById("phoneNumber").value
+
+                });
+
+                message.textContent =
+                    "Profile updated successfully!";
+
+                document.getElementById("fullName").value =
+                    updatedProfile.fullName;
+
+                document.getElementById("phoneNumber").value =
+                    updatedProfile.phoneNumber || "";
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                message.textContent =
+                    "Error: " + error.message;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

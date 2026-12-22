@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PlaySpot Admin Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f5f1;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .booking {
+            background: #f5f8f5;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 9px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #174b37;
+            color: white;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PlaySpot Admin Dashboard Test</h1>
+
+    <p id="loginStatus">Checking login...</p>
+
+    <hr>
+
+    <h2>All Customer Bookings</h2>
+
+    <button id="refreshBtn">Refresh Bookings</button>
+
+    <p id="message"></p>
+
+    <div id="bookingList"></div>
+
+</div>
+
+
+<script type="module">
+
+    import { auth } from "./js/firebase.js";
+
+    import {
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+        getAllBookings,
+        getBookingDetails,
+        confirmBooking,
+        cancelBookingAsAdmin
+    } from "./js/admin.js";
+
+
+    const bookingList = document.getElementById("bookingList");
+    const message = document.getElementById("message");
+
+    let adminReady = false;
+
+
+    // LOAD ALL BOOKINGS
+
+    async function loadBookings() {
+
+        try {
+
+            message.textContent = "Loading bookings...";
+
+            const bookings = await getAllBookings();
+
+            bookingList.replaceChildren();
+
+            if (bookings.length === 0) {
+
+                bookingList.textContent = "No bookings found.";
+
+                message.textContent = "";
+
+                return;
+            }
+
+
+            bookings.forEach(booking => {
+
+                const card = document.createElement("div");
+
+                card.className = "booking";
+
+                const title = document.createElement("h3");
+
+                title.textContent = booking.facilityName;
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    `${booking.date} | ${booking.startTime} - ${booking.endTime}`;
+
+                const price = document.createElement("p");
+
+                price.textContent =
+                    `Customer ID: ${booking.userId} | Total: ₹${booking.totalPrice ?? booking.pricePerHour}`;
+
+                const status = document.createElement("p");
+
+                status.textContent =
+                    "Status: " + booking.status;
+
+
+                card.appendChild(title);
+                card.appendChild(details);
+                card.appendChild(price);
+                card.appendChild(status);
+
+
+                // VIEW BOOKING DETAILS
+
+                const viewButton = document.createElement("button");
+
+                viewButton.textContent = "View Details";
+
+                viewButton.addEventListener("click", async () => {
+
+                    try {
+
+                        const result =
+                            await getBookingDetails(booking.id);
+
+                        alert(JSON.stringify(result, null, 2));
+
+                    }
+
+                    catch (error) {
+
+                        message.textContent = error.message;
+
+                    }
+
+                });
+
+                card.appendChild(viewButton);
+
+
+                // CONFIRM BOOKING
+
+                if (booking.status === "pending") {
+
+                    const confirmButton =
+                        document.createElement("button");
+
+                    confirmButton.textContent = "Confirm Booking";
+
+                    confirmButton.addEventListener("click", async () => {
+
+                        try {
+
+                            await confirmBooking(booking.id);
+
+                            message.textContent =
+                                "Booking confirmed successfully!";
+
+                            await loadBookings();
+
+                        }
+
+                        catch (error) {
+
+                            console.error(error);
+
+                            message.textContent =
+                                "Error: " + error.message;
+
+                        }
+
+                    });
+
+                    card.appendChild(confirmButton);
+
+                }
+
+
+                // CANCEL BOOKING
+
+                if (
+                    booking.status === "pending" ||
+                    booking.status === "confirmed"
+                ) {
+
+                    const cancelButton =
+                        document.createElement("button");
+
+                    cancelButton.textContent = "Cancel Booking";
+
+                    cancelButton.addEventListener("click", async () => {
+
+                        if (!confirm("Are you sure you want to cancel this booking?")) {
+                            return;
+                        }
+
+                        try {
+
+                            await cancelBookingAsAdmin(booking.id);
+
+                            message.textContent =
+                                "Booking cancelled successfully!";
+
+                            await loadBookings();
+
+                        }
+
+                        catch (error) {
+
+                            console.error(error);
+
+                            message.textContent =
+                                "Error: " + error.message;
+
+                        }
+
+                    });
+
+                    card.appendChild(cancelButton);
+
+                }
+
+
+                bookingList.appendChild(card);
+
+            });
+
+            message.textContent =
+                bookings.length + " booking(s) loaded.";
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            message.textContent =
+                "Error loading bookings: " + error.message;
+
+        }
+
+    }
+
+
+    // CHECK LOGIN STATUS
+
+    onAuthStateChanged(auth, async (user) => {
+
+        adminReady = !!user;
+
+        document.getElementById("loginStatus").textContent =
+            user
+                ? "Logged in as: " + user.email
+                : "Please login first.";
+
+        if (user) {
+
+            await loadBookings();
+
+        }
+
+    });
+
+
+    document.getElementById("refreshBtn")
+        .addEventListener("click", () => {
+
+            if (adminReady) {
+                loadBookings();
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
