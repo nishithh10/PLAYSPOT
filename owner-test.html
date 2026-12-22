@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PlaySpot Owner Test</title>
+</head>
+
+<body>
+
+    <h1>PlaySpot Turf Owner Dashboard Test</h1>
+
+    <p id="loginStatus">Checking login...</p>
+
+    <hr>
+
+    <h2>My Facilities</h2>
+
+    <div id="facilityList"></div>
+
+    <hr>
+
+    <h2>Add Facility</h2>
+
+    <form id="facilityForm">
+
+        <input id="name" placeholder="Facility Name" required>
+        <br><br>
+
+        <input id="sport" placeholder="Sport" required>
+        <br><br>
+
+        <input id="location" placeholder="Location" required>
+        <br><br>
+
+        <input id="price" type="number"
+            placeholder="Price per hour" min="1" required>
+        <br><br>
+
+        <textarea id="description"
+            placeholder="Description"></textarea>
+        <br><br>
+
+        <button type="submit">Add Facility</button>
+
+    </form>
+
+    <hr>
+
+    <h2>My Bookings</h2>
+
+    <div id="bookingList"></div>
+
+    <p id="message"></p>
+
+    <button id="refreshBtn">Refresh</button>
+
+
+    <!-- IMPORTANT: type="module" is required -->
+
+    <script type="module">
+
+        import { auth } from "./js/firebase.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import {
+            getMyFacilities,
+            addOwnedFacility,
+            updateOwnedFacility,
+            deactivateOwnedFacility,
+            getOwnerBookings,
+            confirmOwnerBooking,
+            cancelOwnerBooking
+        } from "./js/owner.js";
+
+
+        const message = document.getElementById("message");
+
+        const facilityList = document.getElementById("facilityList");
+
+        const bookingList = document.getElementById("bookingList");
+
+        const form = document.getElementById("facilityForm");
+
+        form.hidden = true;
+
+
+        // LOAD FACILITIES
+
+        async function loadFacilities() {
+
+            const facilities = await getMyFacilities();
+
+            facilityList.replaceChildren();
+
+            if (facilities.length === 0) {
+
+                facilityList.textContent = "No facilities found.";
+
+                return;
+            }
+
+            facilities.forEach(facility => {
+
+                const card = document.createElement("div");
+
+                const title = document.createElement("h3");
+
+                title.textContent = facility.name;
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    `${facility.sport} | ${facility.location} | ₹${facility.pricePerHour}/hour`;
+
+                const status = document.createElement("p");
+
+                status.textContent =
+                    facility.active ? "Available" : "Inactive";
+
+                card.append(title, details, status);
+
+
+                const edit = document.createElement("button");
+
+                edit.textContent = "Edit Price";
+
+                edit.addEventListener("click", async () => {
+
+                    const price = prompt(
+                        "Enter new price:",
+                        facility.pricePerHour
+                    );
+
+                    if (price === null) return;
+
+                    try {
+
+                        await updateOwnedFacility(facility.id, {
+                            pricePerHour: Number(price)
+                        });
+
+                        message.textContent = "Price updated!";
+
+                        await loadFacilities();
+
+                    } catch (error) {
+
+                        message.textContent = error.message;
+
+                    }
+
+                });
+
+                card.appendChild(edit);
+
+
+                if (facility.active) {
+
+                    const deactivate = document.createElement("button");
+
+                    deactivate.textContent = "Deactivate";
+
+                    deactivate.addEventListener("click", async () => {
+
+                        try {
+
+                            await deactivateOwnedFacility(facility.id);
+
+                            message.textContent = "Facility deactivated!";
+
+                            await loadFacilities();
+
+                        } catch (error) {
+
+                            message.textContent = error.message;
+
+                        }
+
+                    });
+
+                    card.appendChild(deactivate);
+
+                }
+
+                facilityList.appendChild(card);
+
+            });
+
+        }
+
+
+        // LOAD BOOKINGS
+
+        async function loadBookings() {
+
+            const bookings = await getOwnerBookings();
+
+            bookingList.replaceChildren();
+
+            if (bookings.length === 0) {
+
+                bookingList.textContent = "No bookings found.";
+
+                return;
+            }
+
+            bookings.forEach(booking => {
+
+                const card = document.createElement("div");
+
+                const title = document.createElement("h3");
+
+                title.textContent = booking.facilityName;
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    `${booking.date} | ${booking.startTime} - ${booking.endTime}`;
+
+                const status = document.createElement("p");
+
+                status.textContent = "Status: " + booking.status;
+
+                card.append(title, details, status);
+
+
+                if (booking.status === "pending") {
+
+                    const confirmBtn = document.createElement("button");
+
+                    confirmBtn.textContent = "Confirm Booking";
+
+                    confirmBtn.onclick = async () => {
+
+                        try {
+
+                            await confirmOwnerBooking(booking.id);
+
+                            message.textContent = "Booking confirmed!";
+
+                            await loadBookings();
+
+                        } catch (error) {
+
+                            message.textContent = error.message;
+
+                        }
+
+                    };
+
+                    card.appendChild(confirmBtn);
+
+                }
+
+
+                if (["pending", "confirmed"].includes(booking.status)) {
+
+                    const cancelBtn = document.createElement("button");
+
+                    cancelBtn.textContent = "Cancel Booking";
+
+                    cancelBtn.onclick = async () => {
+
+                        try {
+
+                            await cancelOwnerBooking(booking.id);
+
+                            message.textContent = "Booking cancelled!";
+
+                            await loadBookings();
+
+                        } catch (error) {
+
+                            message.textContent = error.message;
+
+                        }
+
+                    };
+
+                    card.appendChild(cancelBtn);
+
+                }
+
+                bookingList.appendChild(card);
+
+            });
+
+        }
+
+
+        // ADD FACILITY
+
+        form.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+
+                await addOwnedFacility({
+
+                    name: document.getElementById("name").value,
+
+                    sport: document.getElementById("sport").value,
+
+                    location: document.getElementById("location").value,
+
+                    pricePerHour: Number(
+                        document.getElementById("price").value
+                    ),
+
+                    description: document.getElementById("description").value
+
+                });
+
+                message.textContent = "Facility added successfully!";
+
+                form.reset();
+
+                await loadFacilities();
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.textContent = error.message;
+
+            }
+
+        });
+
+
+        // LOGIN CHECK
+
+        onAuthStateChanged(auth, async user => {
+
+            const status = document.getElementById("loginStatus");
+
+            if (!user) {
+
+                status.textContent = "Please login first.";
+
+                return;
+
+            }
+
+            status.textContent = "Logged in as: " + user.email;
+
+            try {
+
+                await loadFacilities();
+
+                await loadBookings();
+
+                form.hidden = false;
+
+                message.textContent = "Owner dashboard loaded successfully!";
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.textContent = error.message;
+
+            }
+
+        });
+
+
+        // REFRESH
+
+        document.getElementById("refreshBtn").onclick = async () => {
+
+            try {
+
+                await loadFacilities();
+
+                await loadBookings();
+
+                message.textContent = "Dashboard refreshed!";
+
+            } catch (error) {
+
+                message.textContent = error.message;
+
+            }
+
+        };
+
+    </script>
+
+</body>
+</html>

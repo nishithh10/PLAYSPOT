@@ -161,6 +161,7 @@ export async function createBooking({
             userId: user.uid,
 
             facilityId: facilityId,
+            ownerId: facility.ownerId || "",
 
             facilityName: facility.name,
 

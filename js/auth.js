@@ -113,13 +113,13 @@ loginForm.addEventListener("submit", async (e) => {
 
 
     try {
+        await signInWithEmailAndPassword(
+    auth,
+    email,
+    password
+);
 
-        await signInWithEmailAndPassword(auth, email, password);
-
-        showMessage("Login successful! Welcome back.", true);
-
-        loginForm.reset();
-
+window.location.href = "index.html";
     }
 
     catch (error) {
