@@ -100,7 +100,7 @@
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { auth } from "./js/firebase.js";
     import { getActiveFacilities } from "./js/facilities.js";
-    import { createBooking, getMyBookings, cancelBooking } from "./js/booking.js";
+    import { getMyBookings, cancelBooking } from "./js/booking.js";
 
     const $ = id => document.getElementById(id);
     const hour = h => String(h).padStart(2, "0") + ":00";
@@ -246,7 +246,10 @@
         button.type = "button";
         button.className = "book-btn";
         button.textContent = "Book Slot";
-        button.onclick = () => book(f.id, button);
+        button.onclick = () => {
+    window.location.href =
+        `booking.html?facilityId=${encodeURIComponent(f.id)}`;
+};
 
         footer.append(priceWrap, button);
         body.append(title, loc, footer);
@@ -268,29 +271,7 @@
       }
     }
 
-    async function book(facilityId, button) {
-      const start = Number($("start").value.slice(0, 2));
-      const end = start + Number($("hours").value);
-      if (end > 23) return notify("Bookings must end by 23:00.");
-
-      button.disabled = true;
-      button.textContent = "Booking...";
-      try {
-        await createBooking({
-          facilityId,
-          date: $("date").value,
-          startTime: hour(start),
-          endTime: hour(end)
-        });
-        const venue = allFacilities.find(f => f.id === facilityId)?.name || "Your slot";
-        notify(`Booked: ${venue}, ${$("date").value}, ${hour(start)} to ${hour(end)}. Waiting for admin to confirm.`, "success");
-        await loadBookings();
-      } catch (err) {
-        notify(err.message);
-      }
-      button.disabled = false;
-      button.textContent = "Book Slot";
-    }
+  
 
     async function loadBookings() {
       const list = $("bookings");
