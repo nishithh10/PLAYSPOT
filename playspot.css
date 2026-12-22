@@ -80,3 +80,35 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .auth hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .auth #message{font-weight:700;margin:12px 0}
 @media(max-width:480px){.auth{margin:16px;padding:20px}}
+
+.toolbar-grid{grid-template-columns:1fr auto}
+.venue-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.page-wrap{max-width:1000px;margin:auto;padding:32px 24px 64px}
+.intro,.section-heading,.account-section-title,.booking-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.intro h1{font-size:34px}.intro em{font-style:normal;color:var(--accent)}
+.intro p,.muted,.hint,.fine-print,.account-note,.profile-card p,.summary span{color:var(--muted)}
+.text-link,.account-note a,.profile-card a{color:var(--accent);font-weight:700}
+.booking-layout,.account-grid{display:grid;gap:16px}
+.account-grid{grid-template-columns:1fr 2fr}
+.panel,.profile-card,.account-shortcuts a,.loading-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.step,.preview-icon,.shortcut-icon{display:none}
+.field-label{display:block;margin:12px 0 5px;font-size:13px;color:var(--muted)}
+.panel input,.panel select{width:100%}
+.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facility-preview,.summary>div,.account-readonly{display:flex;justify-content:space-between;gap:12px;padding:10px 0}
+.hidden{display:none}
+.summary{margin:16px 0;border-top:1px solid var(--line)}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:6px;background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700;margin-top:14px}
+.panel>.primary-btn,.profile-form .primary-btn{width:100%}
+.feedback{margin:10px 0;font-weight:700}.feedback.success{color:var(--accent)}
+.account-note{margin-top:4px}
+.profile-avatar{font:800 32px 'Plus Jakarta Sans';color:var(--accent)}
+.account-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.account-shortcuts a{display:flex;justify-content:space-between}.account-shortcuts small{display:block;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab.active{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.booking-list{display:grid;gap:10px}
+.booking-main{flex:1;min-width:180px}
+.card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.status{text-transform:capitalize;font-weight:700;color:var(--muted)}.status.confirmed{color:var(--accent)}
+.date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px}
+@media(max-width:700px){.account-grid,.account-shortcuts{grid-template-columns:1fr}.toolbar-grid .field{grid-column:auto}}

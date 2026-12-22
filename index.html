@@ -11,20 +11,7 @@
   <link rel="stylesheet" href="playspot.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">PS</span>
-        <span>PlaySpot</span>
-      </a>
-      <nav class="nav">
-        <a class="nav-link" href="#venues-section">Venues</a>
-        <a class="nav-link" href="#bookings-section">My Bookings</a>
-        <a class="account-btn" href="login.html" id="account">Login / Register</a>
-        <button type="button" id="theme-toggle">Theme</button>
-      </nav>
-    </div>
-  </header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">PS</span><span>PlaySpot</span></a><nav class="nav"><a class="nav-link" href="index.html" aria-current="page">Venues</a><a class="nav-link" href="my-bookings.html">My bookings</a><a class="nav-link" href="account.html">Account</a><a class="nav-link" href="owner.html">Owner</a><a class="account-btn" href="login.html" id="account">Login / Register</a><button type="button" id="theme-toggle">Theme</button></nav></div></header>
 
   <section class="hero">
     <div class="hero-inner">
@@ -34,32 +21,14 @@
   </section>
 
   <main class="container">
-    <div class="toolbar" aria-label="Search and booking slot controls">
+    <div class="toolbar" aria-label="Search and filters">
       <div class="toolbar-grid">
         <div class="field">
           <label for="search">Search Venue or Location</label>
           <input type="search" id="search" list="suggestions" autocomplete="off" placeholder="Search SMVIT, turf, court, area..." />
         </div>
-        <div class="field">
-          <label for="date">Date</label>
-          <input type="date" id="date" />
-        </div>
-        <div class="field start">
-          <label for="start">From</label>
-          <select id="start"></select>
-        </div>
-        <div class="field">
-          <label for="hours">Duration</label>
-          <select id="hours">
-            <option value="1">1 hr</option>
-            <option value="2">2 hrs</option>
-            <option value="3">3 hrs</option>
-          </select>
-        </div>
         <button type="button" class="reset-btn" id="reset-filters">Reset</button>
       </div>
-
-      <div class="slots" id="slots" role="group" aria-label="Start time"></div>
 
       <div class="chips" id="sport-chips" role="group" aria-label="Filter by sport">
         <button type="button" class="chip active" data-sport="all">All Sports</button>
@@ -79,15 +48,6 @@
     <div class="grid" id="facilities">
       <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
     </div>
-
-    <div class="section-head" id="bookings-section">
-      <h2>My Bookings</h2>
-      <span class="count-text" id="booking-count"></span>
-    </div>
-
-    <div class="bookings-list" id="bookings">
-      <div class="empty-state">Login to see your bookings.</div>
-    </div>
   </main>
 
   <datalist id="suggestions"></datalist>
@@ -100,34 +60,8 @@
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { auth } from "./js/firebase.js";
     import { getActiveFacilities } from "./js/facilities.js";
-    import { getMyBookings, cancelBooking } from "./js/booking.js";
 
     const $ = id => document.getElementById(id);
-    const hour = h => String(h).padStart(2, "0") + ":00";
-
-    const today = new Date().toLocaleDateString("en-CA");
-    $("date").min = $("date").value = today;
-    for (let h = 6; h <= 22; h++) $("start").add(new Option(hour(h), hour(h)));
-
-    for (const o of $("start").options) {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "slot"; b.textContent = o.value;
-      b.onclick = () => { $("start").value = o.value; markSlot(); };
-      $("slots").append(b);
-    }
-    function markSlot() {
-      for (const b of $("slots").children) {
-        const on = b.textContent === $("start").value;
-        b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
-      }
-    }
-    markSlot();
-
-    document.querySelectorAll(".nav-link").forEach(a => a.addEventListener("click", () => {
-      document.querySelectorAll(".nav-link").forEach(x => x.removeAttribute("aria-current"));
-      a.setAttribute("aria-current", "true");
-    }));
-
     let allFacilities = [];
     let selectedSport = "all";
 
@@ -273,65 +207,6 @@
 
   
 
-    async function loadBookings() {
-      const list = $("bookings");
-      if (!list.querySelector(".booking-card")) list.innerHTML = `<div class="skeleton"></div>`;
-      try {
-        const items = await getMyBookings();
-        $("booking-count").textContent = `${items.length} total`;
-        list.innerHTML = "";
-
-        if (!items.length) {
-          list.innerHTML = `<div class="empty-state">No bookings yet.</div>`;
-          return;
-        }
-
-        for (const b of items) {
-          const card = document.createElement("div");
-          card.className = "booking-card";
-
-          const left = document.createElement("div");
-          const h3 = document.createElement("h3");
-          h3.textContent = b.facilityName;
-          const meta = document.createElement("p");
-          meta.className = "booking-meta";
-          meta.textContent = `${b.date} · ${b.startTime}–${b.endTime} · ₹${b.totalPrice}`;
-          left.append(h3, meta);
-
-          const right = document.createElement("div");
-          right.className = "booking-right";
-
-          const status = (b.status || "pending").toLowerCase();
-          const badge = document.createElement("span");
-          badge.className = `status-badge ${status}`;
-          badge.textContent = b.status;
-          right.append(badge);
-
-          if (status !== "cancelled") {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "cancel-btn";
-            btn.textContent = "Cancel";
-            btn.onclick = async () => {
-              if (!confirm("Cancel this booking?")) return;
-              try {
-                notify(await cancelBooking(b.id), "success");
-                await loadBookings();
-              } catch (err) {
-                notify(err.message);
-              }
-            };
-            right.append(btn);
-          }
-
-          card.append(left, right);
-          list.append(card);
-        }
-      } catch (err) {
-        showState(list, `Couldn't load your bookings. ${err.message}`, "Try again", loadBookings);
-      }
-    }
-
     $("sport-chips").addEventListener("click", e => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
@@ -343,23 +218,14 @@
     $("search").addEventListener("input", renderFacilities);
     $("reset-filters").addEventListener("click", () => {
       $("search").value = "";
-      $("date").value = today;
-      $("start").value = "06:00";
-      markSlot();
-      $("hours").value = "1";
       selectedSport = "all";
       document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.sport === "all"));
       renderFacilities();
     });
 
     onAuthStateChanged(auth, user => {
-      $("account").textContent = user ? `${user.email} (account)` : "Login / Register";
-      if (user) {
-        loadBookings();
-      } else {
-        $("booking-count").textContent = "";
-        $("bookings").innerHTML = `<div class="empty-state">Login to see your bookings.</div>`;
-      }
+      $("account").textContent = user ? "My account" : "Login / Register";
+      $("account").href = user ? "account.html" : "login.html";
     });
 
     loadFacilities();
