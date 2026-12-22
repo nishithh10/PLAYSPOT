@@ -1,3 +1,7 @@
+// ==========================================
+// PLAYSPOT - AUTHENTICATION
+// ==========================================
+
 // Import Firebase authentication
 import {
     createUserWithEmailAndPassword,
@@ -13,11 +17,14 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// Import our Firebase connection
+// Firebase connection
 import { auth, db } from "./firebase.js";
 
 
-// HTML elements
+// ==========================================
+// HTML ELEMENTS
+// ==========================================
+
 const registerForm = document.getElementById("registerForm");
 const loginForm = document.getElementById("loginForm");
 
@@ -26,9 +33,20 @@ const signedInAs = document.getElementById("signedInAs");
 
 const logoutBtn = document.getElementById("logoutBtn");
 
+const signedInActions =
+    document.getElementById("signedInActions");
 
-// Display messages
+const authForms =
+    document.getElementById("authForms");
+
+
+// ==========================================
+// DISPLAY MESSAGES
+// ==========================================
+
 function showMessage(text, success = false) {
+
+    if (!message) return;
 
     message.innerText = text;
 
@@ -37,139 +55,218 @@ function showMessage(text, success = false) {
 }
 
 
+// ==========================================
 // USER REGISTRATION
-registerForm.addEventListener("submit", async (e) => {
+// ==========================================
 
-    e.preventDefault();
+if (registerForm) {
 
-    const name = document.getElementById("registerName").value.trim();
+    registerForm.addEventListener("submit", async (e) => {
 
-    const email = document.getElementById("registerEmail").value.trim();
+        e.preventDefault();
 
-    const password = document.getElementById("registerPassword").value;
+        const name =
+            document.getElementById("registerName").value.trim();
 
-    const confirmPassword = document.getElementById("confirmPassword").value;
+        const email =
+            document.getElementById("registerEmail").value.trim();
 
+        const password =
+            document.getElementById("registerPassword").value;
 
-    if (password !== confirmPassword) {
-
-        showMessage("Passwords do not match!");
-
-        return;
-
-    }
-
-    try {
-
-        // Create Firebase account
-        const userCredential = await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-        const user = userCredential.user;
-
-        // Save user details in Firestore
-        await setDoc(doc(db, "users", user.uid), {
-
-            uid: user.uid,
-
-            fullName: name,
-
-            email: email,
-
-            role: "user",
-
-            createdAt: serverTimestamp()
-
-        });
-
-        showMessage("Registration successful! Welcome to PlaySpot.", true);
-
-        registerForm.reset();
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        showMessage(error.message);
-
-    }
-
-});
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
 
 
+        if (password !== confirmPassword) {
+
+            showMessage("Passwords do not match!");
+
+            return;
+
+        }
+
+        try {
+
+            const userCredential =
+                await createUserWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+            const user = userCredential.user;
+
+            // Create user profile in Firestore
+            await setDoc(doc(db, "users", user.uid), {
+
+                uid: user.uid,
+
+                fullName: name,
+
+                email: email,
+
+                role: "user",
+
+                createdAt: serverTimestamp()
+
+            });
+
+            showMessage(
+                "Registration successful! Welcome to PlaySpot.",
+                true
+            );
+
+            registerForm.reset();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(error.message);
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
 // USER LOGIN
-loginForm.addEventListener("submit", async (e) => {
+// ==========================================
 
-    e.preventDefault();
+if (loginForm) {
 
-    const email = document.getElementById("loginEmail").value.trim();
+    loginForm.addEventListener("submit", async (e) => {
 
-    const password = document.getElementById("loginPassword").value;
+        e.preventDefault();
+
+        const email =
+            document.getElementById("loginEmail").value.trim();
+
+        const password =
+            document.getElementById("loginPassword").value;
+
+        try {
+
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            showMessage(
+                "Login successful! Welcome back.",
+                true
+            );
+
+            loginForm.reset();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Login failed: " + error.message
+            );
+
+        }
+
+    });
+
+}
 
 
-    try {
-        await signInWithEmailAndPassword(
-    auth,
-    email,
-    password
-);
-
-window.location.href = "index.html";
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        showMessage("Login failed: " + error.message);
-
-    }
-
-});
-
-
+// ==========================================
 // USER LOGOUT
-logoutBtn.addEventListener("click", async () => {
+// ==========================================
 
-    try {
+if (logoutBtn) {
 
-        await signOut(auth);
+    logoutBtn.addEventListener("click", async () => {
 
-        showMessage("Logged out successfully.", true);
+        try {
 
-    }
+            await signOut(auth);
 
-    catch (error) {
+            showMessage(
+                "Logged out successfully.",
+                true
+            );
 
-        showMessage(error.message);
+        }
 
-    }
+        catch (error) {
 
-});
+            console.error(error);
+
+            showMessage(error.message);
+
+        }
+
+    });
+
+}
 
 
-// Check login status
+// ==========================================
+// CHECK LOGIN STATUS
+// ==========================================
+
 onAuthStateChanged(auth, (user) => {
 
     if (user) {
 
-        signedInAs.innerText = "Logged in as: " + user.email;
+        if (signedInAs) {
 
-        logoutBtn.hidden = false;
+            signedInAs.innerText =
+                "You're signed in as " + user.email +
+                ". Where would you like to go next?";
+
+        }
+
+        if (logoutBtn) {
+            logoutBtn.hidden = false;
+        }
+
+        if (signedInActions) {
+            signedInActions.hidden = false;
+        }
+
+        if (authForms) {
+            authForms.hidden = true;
+        }
 
     }
 
     else {
 
-        signedInAs.innerText = "You are currently logged out.";
+        if (signedInAs) {
 
-        logoutBtn.hidden = true;
+            signedInAs.innerText =
+                "You are currently logged out.";
+
+        }
+
+        if (logoutBtn) {
+            logoutBtn.hidden = true;
+        }
+
+        if (signedInActions) {
+            signedInActions.hidden = true;
+        }
+
+        if (authForms) {
+            authForms.hidden = false;
+        }
 
     }
 
 });
+
+console.log("PlaySpot Authentication Loaded!");
