@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101713"><title>My account | PLAYSPOT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="booking-style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="playspot.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PLAY<span class="brand-light">SPOT</span></span></a>
-  <nav><a href="index.html">Explore</a><a href="booking.html">Book a ground</a><a href="my-bookings.html">My bookings</a><a class="active" href="account.html">Account</a></nav>
-  <div class="account"><span id="userLabel">Checking account…</span><button class="logout-btn" id="logoutBtn" type="button" hidden>Log out</button></div>
-</header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">PS</span><span>PlaySpot</span></a><nav class="nav"><a class="nav-link" href="index.html">Venues</a><a class="nav-link" href="my-bookings.html">My bookings</a><a class="nav-link" href="account.html" aria-current="page">Account</a><a class="nav-link" href="owner.html">Owner</a><span id="userLabel" class="count-text"></span><button type="button" id="logoutBtn" hidden>Log out</button><button type="button" id="theme-toggle">Theme</button></nav></div></header>
 <main class="page-wrap account-page">
-  <div class="eyebrow"><span></span> YOUR PLAYSPOT PROFILE</div>
+  
   <section class="intro account-intro"><div><h1>Your account, <em>your game.</em></h1><p>Manage your personal details and keep your PLAYSPOT profile up to date.</p></div><a class="text-link" href="my-bookings.html">View my bookings <span>↗</span></a></section>
   <div class="account-grid">
     <aside class="profile-card">
@@ -43,6 +39,6 @@
   </div>
   <section class="account-shortcuts"><a href="my-bookings.html"><span class="shortcut-icon">▤</span><span><strong>My bookings</strong><small>Review or cancel your reservations</small></span><b>→</b></a><a href="booking.html"><span class="shortcut-icon">＋</span><span><strong>Book a facility</strong><small>Find a place for your next game</small></span><b>→</b></a></section>
 </main>
-<footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">P</span><span>PLAY<span class="brand-light">SPOT</span></span></a><span>Find your ground. Make your game.</span><span>© PLAYSPOT</span></footer>
+
 <script type="module" src="account.js"></script>
 </body></html>

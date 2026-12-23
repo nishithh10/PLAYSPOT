@@ -1,869 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>PlaySpot — Find Your Game</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlaySpot — Campus & Local Sports Venues</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="playspot.css">
+  <link rel="stylesheet" href="playspot.css" />
 </head>
-
 <body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">PS</span><span>PlaySpot</span></a><nav class="nav"><a class="nav-link" href="index.html" aria-current="page">Venues</a><a class="nav-link" href="my-bookings.html">My bookings</a><a class="nav-link" href="account.html">Account</a><a class="nav-link" href="owner.html">Owner</a><a class="account-btn" href="login.html" id="account">Login / Register</a><button type="button" id="theme-toggle">Theme</button></nav></div></header>
 
-  <!-- NAVIGATION -->
-  <header class="topbar">
-    <div class="topbar-inner">
-
-      <a class="brand" href="index.html">
-        <span class="brand-mark">PS</span>
-        <span>PlaySpot</span>
-      </a>
-
-      <nav class="nav">
-        <a class="nav-link" href="#venues-section">Explore</a>
-        <a class="nav-link" href="#bookings-section">My Bookings</a>
-
-        <a class="account-btn" href="login.html" id="account">
-          Login / Register
-        </a>
-
-        <button type="button" id="theme-toggle">
-          Theme
-        </button>
-      </nav>
-
-    </div>
-  </header>
-
-
-  <!-- HERO SECTION -->
   <section class="hero">
-
     <div class="hero-inner">
-
-      <span class="hero-tag">YOUR GAME. YOUR PLACE.</span>
-
-      <h1>
-        Find your turf.<br>
-        Book your <span>game.</span>
-      </h1>
-
-      <p>
-        Discover sports facilities around you.
-        Find your favourite venue and reserve your playing slot
-        without the hassle.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#venues-section" class="hero-cta">
-          Explore Venues <span>→</span>
-        </a>
-      </div>
-
+      <h1>Find your turf. Book your slot.</h1>
+      <p>Reserve football turfs, basketball courts, and cricket nets in a few clicks.</p>
     </div>
-
   </section>
 
-
   <main class="container">
-
-    <!-- SEARCH AND SPORTS FILTERS -->
-    <section class="toolbar">
-
-      <div class="toolbar-heading">
-        <div>
-          <span class="section-kicker">FIND YOUR SPOT</span>
-          <h2>Where do you want to play?</h2>
-        </div>
-      </div>
-
+    <div class="toolbar" aria-label="Search and filters">
       <div class="toolbar-grid">
-
         <div class="field">
-          <label for="search">Search venues or locations</label>
-
-          <input
-            type="search"
-            id="search"
-            list="suggestions"
-            autocomplete="off"
-            placeholder="Search SMVIT, turf, court, area..."
-          >
+          <label for="search">Search Venue or Location</label>
+          <input type="search" id="search" list="suggestions" autocomplete="off" placeholder="Search SMVIT, turf, court, area..." />
         </div>
-
-        <button
-          type="button"
-          class="reset-btn"
-          id="reset-filters"
-        >
-          Reset filters
-        </button>
-
-      </div>
-
-      <div class="filter-heading">
-        <span>SPORTS</span>
+        <button type="button" class="reset-btn" id="reset-filters">Reset</button>
       </div>
 
       <div class="chips" id="sport-chips" role="group" aria-label="Filter by sport">
-
-        <button type="button" class="chip active" data-sport="all">
-          All Sports
-        </button>
-
-        <button type="button" class="chip" data-sport="football">
-          Football
-        </button>
-
-        <button type="button" class="chip" data-sport="cricket">
-          Cricket
-        </button>
-
-        <button type="button" class="chip" data-sport="basketball">
-          Basketball
-        </button>
-
-        <button type="button" class="chip" data-sport="badminton">
-          Badminton
-        </button>
-
-        <button type="button" class="chip" data-sport="tennis">
-          Tennis
-        </button>
-
+        <button type="button" class="chip active" data-sport="all">All Sports</button>
+        <button type="button" class="chip" data-sport="football">Football</button>
+        <button type="button" class="chip" data-sport="cricket">Cricket</button>
+        <button type="button" class="chip" data-sport="basketball">Basketball</button>
+        <button type="button" class="chip" data-sport="badminton">Badminton</button>
+        <button type="button" class="chip" data-sport="tennis">Tennis</button>
       </div>
-
-    </section>
-
-
-    <!-- AVAILABLE VENUES -->
-    <section class="venues-section">
-
-      <div class="section-head" id="venues-section">
-
-        <div>
-          <span class="section-kicker">DISCOVER YOUR NEXT GAME</span>
-          <h2>Available Venues</h2>
-        </div>
-
-        <span class="count-text" id="venue-count">
-          Loading venues...
-        </span>
-
-      </div>
-
-      <div class="grid" id="facilities">
-
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-
-      </div>
-
-    </section>
-
-
-    <!-- MY BOOKINGS -->
-    <section class="my-bookings-section">
-
-      <div class="section-head" id="bookings-section">
-
-        <div>
-          <span class="section-kicker">YOUR ACTIVITY</span>
-          <h2>My Bookings</h2>
-        </div>
-
-        <span class="count-text" id="booking-count"></span>
-
-      </div>
-
-      <div class="bookings-list" id="bookings">
-
-        <div class="empty-state">
-          Login to see your bookings.
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-inner">
-
-      <a class="brand" href="index.html">
-        <span class="brand-mark">PS</span>
-        <span>PlaySpot</span>
-      </a>
-
-      <p>
-        Find your game. Book your spot. Play more.
-      </p>
-
-      <span class="footer-copy">
-        © 2026 PlaySpot
-      </span>
-
     </div>
 
-  </footer>
+    <div class="section-head" id="venues-section">
+      <h2>Available Venues</h2>
+      <span class="count-text" id="venue-count">Loading venues...</span>
+    </div>
 
+    <div class="grid" id="facilities">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </main>
 
   <datalist id="suggestions"></datalist>
 
-
-  <!-- NOTIFICATIONS -->
   <div class="toast-wrap">
     <p id="message" role="status" aria-live="polite"></p>
   </div>
 
-
-  <!-- FIREBASE AND HOMEPAGE FUNCTIONALITY -->
   <script type="module">
-
-    import {
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { auth } from "./js/firebase.js";
-
-    import {
-      getActiveFacilities
-    } from "./js/facilities.js";
-
-    import {
-      getMyBookings,
-      cancelBooking
-    } from "./js/booking.js";
-
+    import { getActiveFacilities } from "./js/facilities.js";
 
     const $ = id => document.getElementById(id);
-
-
-    // NAVIGATION
-    document.querySelectorAll(".nav-link").forEach(link => {
-
-      link.addEventListener("click", () => {
-
-        document.querySelectorAll(".nav-link").forEach(item => {
-          item.removeAttribute("aria-current");
-        });
-
-        link.setAttribute("aria-current", "true");
-
-      });
-
-    });
-
-
-    // FACILITY DATA
     let allFacilities = [];
     let selectedSport = "all";
 
-
-    // NOTIFICATIONS
     let toastTimer;
-
     function notify(msg, type = "error") {
-
       $("message").textContent = msg;
       $("message").className = type;
-
       clearTimeout(toastTimer);
-
-      toastTimer = setTimeout(() => {
-        $("message").textContent = "";
-      }, 6000);
-
+      toastTimer = setTimeout(() => $("message").textContent = "", 6000);
     }
 
-
-    // EMPTY STATES
     function showState(list, text, label, action) {
-
       const box = document.createElement("div");
-
       box.className = "empty-state";
       box.textContent = text;
-
       if (label) {
-
         const btn = document.createElement("button");
-
-        btn.type = "button";
-        btn.textContent = label;
-        btn.onclick = action;
-
+        btn.type = "button"; btn.textContent = label; btn.onclick = action;
         box.append(btn);
-
       }
-
       list.replaceChildren(box);
-
     }
 
-
-    // SPORTS IMAGES
-    const unsplash = ids => ids.map(id =>
-      `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1600&auto=format&fit=crop`
-    );
-
-
+    const unsplash = ids => ids.map(i => `https://images.unsplash.com/photo-${i}?fm=jpg&q=80&w=1600&auto=format&fit=crop`);
     const PHOTOS = {
-
-      football: unsplash([
-        "1780255440268-294ac67d0d9a",
-        "1574629810360-7efbbe195018",
-        "1560272564-c83b66b1ad12",
-        "1543326727-cf6c39e8f84c",
-        "1508087625439-de3978963553",
-        "1606925797300-0b35e9d1794e"
-      ]),
-
-      cricket: unsplash([
-        "1633498023978-9776f9cabedf",
-        "1776229705214-a0cb6fe5f159",
-        "1774600551377-b019341b8b3c",
-        "1774600551660-1065d43c1587",
-        "1750716413444-c8a957fcf35c"
-      ]),
-
-      basketball: unsplash([
-        "1602105320811-f504e5ff5011",
-        "1774289788730-dbfdc057b813",
-        "1577471488278-16eec37ffcc2",
-        "1770679119803-40fbc5556d0f",
-        "1762025892133-29d96f24b321"
-      ]),
-
-      badminton: unsplash([
-        "1782892937143-2dc93cb5cd63"
-      ]),
-
-      tennis: [
-        342361,
-        342360,
-        11915643,
-        8542679,
-        13124397
-      ].map(id =>
-        `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`
-      )
-
+      football: unsplash(["1780255440268-294ac67d0d9a", "1574629810360-7efbbe195018", "1560272564-c83b66b1ad12", "1543326727-cf6c39e8f84c", "1508087625439-de3978963553", "1606925797300-0b35e9d1794e"]),
+      cricket: unsplash(["1633498023978-9776f9cabedf", "1776229705214-a0cb6fe5f159", "1774600551377-b019341b8b3c", "1774600551660-1065d43c1587", "1750716413444-c8a957fcf35c"]),
+      basketball: unsplash(["1602105320811-f504e5ff5011", "1774289788730-dbfdc057b813", "1577471488278-16eec37ffcc2", "1770679119803-40fbc5556d0f", "1762025892133-29d96f24b321"]),
+      badminton: unsplash(["1782892937143-2dc93cb5cd63"]),
+      tennis: [342361, 342360, 11915643, 8542679, 13124397].map(i => `https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&w=1600`)
     };
-
-
     const assigned = new Map();
 
-
-    // ASSIGN IMAGES TO FACILITIES
+    // each venue keeps its own photo; no photo is given to two venues
     function getVenueImages(f) {
-
       const text = `${f.name || ""} ${f.sport || ""}`.toLowerCase();
-
-      const sport = Object.keys(PHOTOS).find(key =>
-        text.includes(key)
-      ) || (
-        text.includes("turf") || text.includes("soccer")
-          ? "football"
-          : null
-      );
-
+      const sport = Object.keys(PHOTOS).find(k => text.includes(k))
+        || (text.includes("turf") || text.includes("soccer") ? "football" : null);
       if (!assigned.has(f.id) && sport) {
-
         const taken = new Set(assigned.values());
-
-        assigned.set(
-          f.id,
-          PHOTOS[sport].find(url => !taken.has(url))
-        );
-
+        assigned.set(f.id, PHOTOS[sport].find(url => !taken.has(url)));
       }
-
-      return [
-        f.imageUrl,
-        assigned.get(f.id)
-      ].filter(Boolean);
-
+      return [f.imageUrl, assigned.get(f.id)].filter(Boolean);
     }
 
-
-    // RENDER FACILITIES
     function renderFacilities() {
-
       const list = $("facilities");
-
       const query = $("search").value.trim().toLowerCase();
 
-
       const filtered = allFacilities.filter(f => {
-
         const sport = (f.sport || "").toLowerCase();
         const name = (f.name || "").toLowerCase();
         const loc = (f.location || "").toLowerCase();
-
-        const matchesSport =
-          selectedSport === "all" ||
-          sport.includes(selectedSport) ||
-          name.includes(selectedSport);
-
-        const matchesQuery =
-          !query ||
-          name.includes(query) ||
-          loc.includes(query) ||
-          sport.includes(query);
-
+        const matchesSport = selectedSport === "all" || sport.includes(selectedSport) || name.includes(selectedSport);
+        const matchesQuery = !query || name.includes(query) || loc.includes(query) || sport.includes(query);
         return matchesSport && matchesQuery;
-
       });
 
-
-      $("venue-count").textContent =
-        `${filtered.length} ${filtered.length === 1 ? "venue" : "venues"}`;
-
-
+      $("venue-count").textContent = `${filtered.length} ${filtered.length === 1 ? "venue" : "venues"}`;
       list.innerHTML = "";
 
-
       if (!filtered.length) {
-
-        showState(
-          list,
-          "No venues match your filters.",
-          "Clear filters",
-          () => $("reset-filters").click()
-        );
-
+        showState(list, "No venues match your filters.", "Clear filters", () => $("reset-filters").click());
         return;
-
       }
 
-
       for (const f of filtered) {
-
         const card = document.createElement("article");
-
         card.className = "venue-card";
 
-
-        // IMAGE
         const media = document.createElement("div");
-
         media.className = "venue-media";
 
-
         const img = document.createElement("img");
-
-        const sources = getVenueImages(f).slice();
-
+        const sources = getVenueImages(f);
+        img.onerror = () => sources.length ? (img.src = sources.shift()) : media.remove();
+        img.src = sources.shift();
         img.alt = f.name || f.sport || "Sports venue";
+        
 
-        img.loading = "lazy";
-
-
-        if (sources.length) {
-
-          img.onerror = () => {
-
-            if (sources.length) {
-              img.src = sources.shift();
-            } else {
-              img.remove();
-              media.classList.add("image-fallback");
-            }
-
-          };
-
-          img.src = sources.shift();
-
-        } else {
-
-          media.classList.add("image-fallback");
-
-        }
-
-
-        // IMAGE OVERLAY
         const overlay = document.createElement("div");
-
         overlay.className = "media-overlay";
 
-
         const top = document.createElement("div");
-
         top.className = "media-top";
-
-
         const badge = document.createElement("span");
-
         badge.className = "pill-light";
-        badge.textContent = "Available";
-
-
+        badge.textContent = "Bookable";
         top.append(badge);
 
-
         const sportPill = document.createElement("span");
-
         sportPill.className = "sport-pill";
         sportPill.textContent = f.sport || "Sports Venue";
 
-
         overlay.append(top, sportPill);
+        media.append(img, overlay);
 
-        media.append(overlay);
-
-        if (img.src) media.append(img);
-
-
-        // CARD BODY
         const body = document.createElement("div");
-
         body.className = "venue-body";
 
-
         const title = document.createElement("h3");
-
         title.className = "venue-title";
-        title.textContent = f.name || "Sports Facility";
-
+        title.textContent = f.name;
 
         const loc = document.createElement("p");
-
         loc.className = "venue-loc";
+        loc.textContent = [f.sport, f.location || "Bengaluru"].filter(Boolean).join(", ");
 
-        loc.textContent = [
-          f.sport,
-          f.location || "Bengaluru"
-        ].filter(Boolean).join(" · ");
-
-
-        // CARD FOOTER
         const footer = document.createElement("div");
-
         footer.className = "venue-footer";
 
-
         const priceWrap = document.createElement("div");
+        priceWrap.innerHTML = `<span class="price-label">Price</span><span class="price-val">₹${f.pricePerHour}/hr</span>`;
 
-        priceWrap.className = "price-wrap";
-
-
-        const priceLabel = document.createElement("span");
-
-        priceLabel.className = "price-label";
-        priceLabel.textContent = "Starting from";
-
-
-        const priceValue = document.createElement("span");
-
-        priceValue.className = "price-val";
-        priceValue.textContent = `₹${f.pricePerHour}/hr`;
-
-
-        priceWrap.append(priceLabel, priceValue);
-
-
-        // BOOK BUTTON
         const button = document.createElement("button");
-
         button.type = "button";
         button.className = "book-btn";
-        button.textContent = "Book Slot →";
-
-
+        button.textContent = "Book Slot";
         button.onclick = () => {
-
-          window.location.href =
-            `booking.html?facilityId=${encodeURIComponent(f.id)}`;
-
-        };
-
+    window.location.href =
+        `booking.html?facilityId=${encodeURIComponent(f.id)}`;
+};
 
         footer.append(priceWrap, button);
-
         body.append(title, loc, footer);
-
         card.append(media, body);
-
         list.append(card);
-
       }
-
     }
 
-
-    // LOAD FACILITIES FROM FIRESTORE
     async function loadFacilities() {
-
       const list = $("facilities");
-
       try {
-
         allFacilities = await getActiveFacilities();
-
-        assigned.clear();
-
-        const words = new Set(
-          allFacilities.flatMap(f => [
-            f.name,
-            f.location,
-            f.sport
-          ]).filter(Boolean)
-        );
-
-
-        $("suggestions").replaceChildren(
-          ...[...words].map(word => new Option(word))
-        );
-
-
+        const words = new Set(allFacilities.flatMap(f => [f.name, f.location, f.sport]).filter(Boolean));
+        $("suggestions").replaceChildren(...[...words].map(w => new Option(w)));
         renderFacilities();
-
       } catch (err) {
-
         $("venue-count").textContent = "Error";
-
-        showState(
-          list,
-          `Couldn't load venues. ${err.message}`,
-          "Try again",
-          loadFacilities
-        );
-
+        showState(list, `Couldn't load venues. ${err.message}`, "Try again", loadFacilities);
       }
-
     }
 
+  
 
-    // LOAD CUSTOMER BOOKINGS
-    async function loadBookings() {
-
-      const list = $("bookings");
-
-      if (!list.querySelector(".booking-card")) {
-
-        list.innerHTML = `<div class="skeleton booking-skeleton"></div>`;
-
-      }
-
-
-      try {
-
-        const items = await getMyBookings();
-
-        $("booking-count").textContent =
-          `${items.length} total`;
-
-        list.innerHTML = "";
-
-
-        if (!items.length) {
-
-          list.innerHTML = `
-            <div class="empty-state">
-              No bookings yet. Explore venues and book your first game!
-            </div>
-          `;
-
-          return;
-
-        }
-
-
-        for (const b of items) {
-
-          const card = document.createElement("div");
-
-          card.className = "booking-card";
-
-
-          const left = document.createElement("div");
-
-
-          const h3 = document.createElement("h3");
-
-          h3.textContent = b.facilityName || "Sports Venue";
-
-
-          const meta = document.createElement("p");
-
-          meta.className = "booking-meta";
-
-          meta.textContent =
-            `${b.date} · ${b.startTime}–${b.endTime} · ₹${b.totalPrice}`;
-
-
-          left.append(h3, meta);
-
-
-          const right = document.createElement("div");
-
-          right.className = "booking-right";
-
-
-          const status = (b.status || "pending").toLowerCase();
-
-
-          const badge = document.createElement("span");
-
-          badge.className = `status-badge ${status}`;
-          badge.textContent = status;
-
-          right.append(badge);
-
-
-          if (status !== "cancelled") {
-
-            const btn = document.createElement("button");
-
-            btn.type = "button";
-            btn.className = "cancel-btn";
-            btn.textContent = "Cancel";
-
-
-            btn.onclick = async () => {
-
-              if (!confirm("Cancel this booking?")) return;
-
-              try {
-
-                notify(
-                  await cancelBooking(b.id),
-                  "success"
-                );
-
-                await loadBookings();
-
-              } catch (err) {
-
-                notify(err.message);
-
-              }
-
-            };
-
-
-            right.append(btn);
-
-          }
-
-
-          card.append(left, right);
-
-          list.append(card);
-
-        }
-
-      } catch (err) {
-
-        showState(
-          list,
-          `Couldn't load your bookings. ${err.message}`,
-          "Try again",
-          loadBookings
-        );
-
-      }
-
-    }
-
-
-    // SPORTS FILTER
     $("sport-chips").addEventListener("click", e => {
-
       const chip = e.target.closest(".chip");
-
       if (!chip) return;
-
-
       selectedSport = chip.dataset.sport;
-
-
-      document.querySelectorAll("#sport-chips .chip").forEach(c => {
-
-        c.classList.toggle("active", c === chip);
-
-      });
-
-
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
       renderFacilities();
-
     });
 
-
-    // SEARCH
     $("search").addEventListener("input", renderFacilities);
-
-
-    // RESET FILTERS
     $("reset-filters").addEventListener("click", () => {
-
       $("search").value = "";
-
       selectedSport = "all";
-
-
-      document.querySelectorAll("#sport-chips .chip").forEach(chip => {
-
-        chip.classList.toggle(
-          "active",
-          chip.dataset.sport === "all"
-        );
-
-      });
-
-
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.sport === "all"));
       renderFacilities();
-
     });
 
-
-    // AUTHENTICATION STATE
     onAuthStateChanged(auth, user => {
-
-      $("account").textContent =
-        user ? `${user.email} (account)` : "Login / Register";
-
-
-      if (user) {
-
-        loadBookings();
-
-      } else {
-
-        $("booking-count").textContent = "";
-
-        $("bookings").innerHTML = `
-          <div class="empty-state">
-            Login to see your bookings.
-            <br>
-            <a href="login.html" class="inline-link">
-              Login or register →
-            </a>
-          </div>
-        `;
-
-      }
-
+      $("account").textContent = user ? "My account" : "Login / Register";
+      $("account").href = user ? "account.html" : "login.html";
     });
 
-
-    // INITIAL LOAD
     loadFacilities();
-
   </script>
-
 </body>
 </html>
