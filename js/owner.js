@@ -22,7 +22,7 @@ import { auth, db } from "./firebase.js";
 // CHECK OWNER ACCESS
 // ==========================================
 
-async function checkOwner() {
+export async function checkOwner() {
 
     const user = auth.currentUser;
 

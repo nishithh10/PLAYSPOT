@@ -9,14 +9,37 @@
   <link rel="stylesheet" href="playspot.css">
 </head>
 <body>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">PS</span><span>PlaySpot</span></a><nav class="nav"><a class="nav-link" href="index.html">Venues</a><a class="nav-link" href="my-bookings.html">My bookings</a><a class="nav-link" href="account.html">Account</a><a class="nav-link" href="owner.html" aria-current="page">Owner</a><button type="button" id="theme-toggle">Theme</button></nav></div></header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">PS</span>
+        <span>PlaySpot</span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Venues</a>
+        <a class="nav-link" href="my-bookings.html">My bookings</a>
+        <a class="nav-link" href="account.html">Account</a>
+        <a class="nav-link" href="owner.html" aria-current="page">Owner</a>
+        <button type="button" id="theme-toggle">Theme</button>
+      </nav>
+    </div>
+  </header>
 
   <main class="container">
-    <div class="section-head"><h2>Booking requests</h2><span class="count-text" id="count"></span></div>
-    <div class="bookings-list" id="bookings"><div class="empty-state">Checking your account...</div></div>
+    <div class="section-head">
+      <h2>Booking requests</h2>
+      <span class="count-text" id="count"></span>
+    </div>
+
+    <div class="bookings-list" id="bookings">
+      <div class="empty-state">Checking your account...</div>
+    </div>
 
     <div id="manage" hidden>
-      <div class="section-head"><h2>My venues</h2></div>
+      <div class="section-head">
+        <h2>My venues</h2>
+      </div>
+
       <form class="venue-form" id="form">
         <input name="name" placeholder="Venue name" required>
         <input name="sport" placeholder="Sport" required>
@@ -26,115 +49,284 @@
         <button class="book-btn" id="save">Add venue</button>
         <button type="button" id="clear">Clear</button>
       </form>
+
       <div class="bookings-list" id="venues"></div>
     </div>
   </main>
 
-  <div class="toast-wrap"><div id="message" role="status"></div></div>
+  <div class="toast-wrap">
+    <div id="message" role="status"></div>
+  </div>
 
   <script type="module">
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
     import { auth } from "./js/firebase.js";
-    import { getMyFacilities, addOwnedFacility, updateOwnedFacility, getOwnerBookings,
-             confirmOwnerBooking, cancelOwnerBooking } from "./js/owner.js";
+
+    import {
+      checkOwner,
+      getMyFacilities,
+      addOwnedFacility,
+      updateOwnedFacility,
+      getOwnerBookings,
+      confirmOwnerBooking,
+      cancelOwnerBooking
+    } from "./js/owner.js";
+
 
     const $ = id => document.getElementById(id);
+
     const form = $("form");
-    let editing = null, timer;
+
+    let editing = null;
+    let timer;
+
 
     function notify(text, type = "error") {
       $("message").textContent = text;
       $("message").className = type;
+
       clearTimeout(timer);
-      timer = setTimeout(() => $("message").textContent = "", 6000);
+
+      timer = setTimeout(() => {
+        $("message").textContent = "";
+      }, 6000);
     }
+
+
     function el(tag, text, className = "") {
       const node = document.createElement(tag);
+
       node.textContent = text;
       node.className = className;
+
       return node;
     }
+
+
     function button(label, action) {
       const b = el("button", label);
+
       b.type = "button";
+
       b.onclick = async () => {
         b.disabled = true;
-        try { await action(); } catch (e) { notify(e.message); }
+
+        try {
+          await action();
+        } catch (e) {
+          notify(e.message);
+        }
+
         b.disabled = false;
       };
+
       return b;
     }
+
+
     function card(title, detail, ...actions) {
-      const box = el("div", "", "booking-card"), info = el("div", ""), side = el("div", "", "booking-right");
-      info.append(el("h3", title), el("div", detail, "booking-meta"));
+      const box = el("div", "", "booking-card");
+      const info = el("div", "");
+      const side = el("div", "", "booking-right");
+
+      info.append(
+        el("h3", title),
+        el("div", detail, "booking-meta")
+      );
+
       side.append(...actions);
       box.append(info, side);
+
       return box;
     }
+
+
     const empty = text => el("div", text, "empty-state");
 
+
     async function load() {
-      const [bookings, venues] = await Promise.all([getOwnerBookings(), getMyFacilities()]);
+      const [bookings, venues] = await Promise.all([
+        getOwnerBookings(),
+        getMyFacilities()
+      ]);
+
       $("manage").hidden = false;
-      const waiting = bookings.filter(b => b.status === "pending").length;
+
+      const waiting = bookings.filter(
+        b => b.status === "pending"
+      ).length;
+
       $("count").textContent = `${waiting} waiting for you`;
 
-      $("bookings").replaceChildren(...bookings.map(b => {
-        const actions = [el("span", b.status, `status-badge ${b.status}`)];
-        const act = async fn => { notify(await fn(b.id), "success"); await load(); };
-        if (b.status === "pending") actions.push(button("Confirm", () => act(confirmOwnerBooking)));
-        if (["pending", "confirmed"].includes(b.status)) actions.push(button("Cancel", async () => {
-          if (confirm("Cancel this booking?")) await act(cancelOwnerBooking);
-        }));
-        return card(b.facilityName || "Venue", `${b.date}, ${b.startTime} to ${b.endTime}`, ...actions);
-      }));
-      if (!bookings.length) $("bookings").append(empty("No bookings yet."));
 
-      $("venues").replaceChildren(...venues.map(v => card(
-        v.name,
-        `${v.sport}, ${v.location}, ₹${v.pricePerHour}/hour${v.active ? "" : " (hidden)"}`,
-        button("Edit", async () => {
-          editing = v.id;
-          for (const key of ["name", "sport", "location", "pricePerHour", "imageUrl"]) form.elements[key].value = v[key] || "";
-          $("save").textContent = "Save changes";
-          form.scrollIntoView({ block: "center" });
-        }),
-        button(v.active ? "Hide" : "Show", async () => {
-          await updateOwnedFacility(v.id, { active: !v.active });
-          await load();
+      $("bookings").replaceChildren(
+        ...bookings.map(b => {
+          const actions = [
+            el("span", b.status, `status-badge ${b.status}`)
+          ];
+
+          const act = async fn => {
+            notify(await fn(b.id), "success");
+            await load();
+          };
+
+          if (b.status === "pending") {
+            actions.push(
+              button("Confirm", () => act(confirmOwnerBooking))
+            );
+          }
+
+          if (["pending", "confirmed"].includes(b.status)) {
+            actions.push(
+              button("Cancel", async () => {
+                if (confirm("Cancel this booking?")) {
+                  await act(cancelOwnerBooking);
+                }
+              })
+            );
+          }
+
+          return card(
+            b.facilityName || "Venue",
+            `${b.date}, ${b.startTime} to ${b.endTime}`,
+            ...actions
+          );
         })
-      )));
-      if (!venues.length) $("venues").append(empty("Add your first venue using the form."));
+      );
+
+      if (!bookings.length) {
+        $("bookings").append(
+          empty("No bookings yet.")
+        );
+      }
+
+
+      $("venues").replaceChildren(
+        ...venues.map(v => card(
+          v.name,
+          `${v.sport}, ${v.location}, ₹${v.pricePerHour}/hour${v.active ? "" : " (hidden)"}`,
+
+          button("Edit", async () => {
+            editing = v.id;
+
+            for (const key of [
+              "name",
+              "sport",
+              "location",
+              "pricePerHour",
+              "imageUrl"
+            ]) {
+              form.elements[key].value = v[key] || "";
+            }
+
+            $("save").textContent = "Save changes";
+
+            form.scrollIntoView({
+              block: "center"
+            });
+          }),
+
+          button(v.active ? "Hide" : "Show", async () => {
+            await updateOwnedFacility(v.id, {
+              active: !v.active
+            });
+
+            await load();
+          })
+        ))
+      );
+
+      if (!venues.length) {
+        $("venues").append(
+          empty("Add your first venue using the form.")
+        );
+      }
     }
+
 
     function reset() {
       editing = null;
+
       form.reset();
+
       $("save").textContent = "Add venue";
     }
+
+
     $("clear").onclick = reset;
+
 
     form.onsubmit = async e => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form));
+
+      const data = Object.fromEntries(
+        new FormData(form)
+      );
+
       data.pricePerHour = Number(data.pricePerHour);
+
       $("save").disabled = true;
+
       try {
-        if (editing) await updateOwnedFacility(editing, data);
-        else await addOwnedFacility(data);
+        if (editing) {
+          await updateOwnedFacility(editing, data);
+        } else {
+          await addOwnedFacility(data);
+        }
+
         notify("Venue saved.", "success");
+
         reset();
+
         await load();
-      } catch (err) { notify(err.message); }
+
+      } catch (err) {
+        notify(err.message);
+      }
+
       $("save").disabled = false;
     };
 
+
+    // OWNER ACCESS PROTECTION
     onAuthStateChanged(auth, async user => {
+
       $("manage").hidden = true;
-      if (!user) return $("bookings").replaceChildren(empty("Log in with your owner account to continue."));
-      try { await load(); }
-      catch (err) { $("bookings").replaceChildren(empty(err.message)); }
+      $("count").textContent = "";
+
+      if (!user) {
+        $("bookings").replaceChildren(
+          empty("Please log in with your approved owner account to continue.")
+        );
+
+        return;
+      }
+
+      try {
+
+        // Verify that the logged-in user is an approved owner
+        await checkOwner();
+
+        // Load dashboard only after successful verification
+        await load();
+
+      } catch (err) {
+
+        console.error("Owner access check failed:", err);
+
+        $("manage").hidden = true;
+
+        $("count").textContent = "";
+
+        $("bookings").replaceChildren(
+          empty("Access denied. This dashboard is only for approved owners.")
+        );
+      }
     });
+
   </script>
+
+  <script type="module" src="./js/owner-nav.js"></script>
 </body>
 </html>
